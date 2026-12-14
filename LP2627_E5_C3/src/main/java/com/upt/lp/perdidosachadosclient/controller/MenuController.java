@@ -105,6 +105,14 @@ public class MenuController {
 
             carregarPagina("/views/common/dashboard.fxml");
 
+        } else if ("Minhas reclamações".equals(nome)) {
+
+            carregarPagina("/views/reclamacao/minhas_reclamacoes.fxml");
+
+        } else if ("Reclamações".equals(nome)) {
+
+            carregarPagina("/views/reclamacao/gestao_reclamacoes_funcionario.fxml");
+
         } else {
 
             areaConteudo.getChildren().clear();
