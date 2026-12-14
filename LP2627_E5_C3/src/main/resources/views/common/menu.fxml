@@ -8,29 +8,39 @@
     prefWidth="1250"
     prefHeight="750">
 
+    <top>
+        <HBox styleClass="barra-topo" alignment="CENTER_LEFT" spacing="15">
+
+            <Label text="UPT" styleClass="login-logo"/>
+
+            <Region styleClass="barra-topo-separador"/>
+
+            <Label text="Perdidos e Achados" styleClass="menu-titulo"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="labelUtilizador" styleClass="barra-topo-utilizador"/>
+
+        </HBox>
+    </top>
+
     <left>
         <VBox styleClass="menu-lateral"
-              prefWidth="250"
-              spacing="15">
-
-            <Label text="UPT"
-                   styleClass="menu-titulo"/>
-
-            <Label text="Perdidos e Achados"
-                   styleClass="menu-titulo"/>
-
-            <Separator/>
+              prefWidth="260"
+              spacing="10">
 
             <Label fx:id="labelPerfil"
-                   styleClass="menu-titulo"/>
+                   styleClass="menu-seccao"/>
 
             <VBox fx:id="menuBotoes"
-                  spacing="8"/>
+                  spacing="6"/>
 
             <Region VBox.vgrow="ALWAYS"/>
 
-            <Button text="Terminar sessão"
-                    styleClass="botao-perigo"
+            <Separator/>
+
+            <Button text="↪  Terminar sessão"
+                    styleClass="menu-botao"
                     maxWidth="Infinity"
                     onAction="#onTerminarSessao"/>
 
@@ -38,30 +48,22 @@
     </left>
 
     <center>
-        <BorderPane>
+        <VBox styleClass="conteudo-pagina" spacing="8">
 
-            <top>
-                <HBox styleClass="cabecalho"
-                      alignment="CENTER_LEFT">
+            <Label fx:id="tituloPagina"
+                   styleClass="breadcrumb"/>
 
-                    <Label fx:id="tituloPagina"
-                           text="Dashboard"
-                           styleClass="titulo"/>
-
-                    <Region HBox.hgrow="ALWAYS"/>
-
-                    <Label fx:id="labelUtilizador"
-                           styleClass="subtitulo"/>
-
-                </HBox>
-            </top>
-
-            <center>
+            <ScrollPane fitToWidth="true" fitToHeight="true"
+                        styleClass="scroll-conteudo"
+                        VBox.vgrow="ALWAYS">
                 <StackPane fx:id="areaConteudo"
                            styleClass="conteudo"/>
-            </center>
+            </ScrollPane>
 
-        </BorderPane>
+            <Label text="Universidade Portucalense · Protótipo JavaFX"
+                   styleClass="rodape"/>
+
+        </VBox>
     </center>
 
 </BorderPane>

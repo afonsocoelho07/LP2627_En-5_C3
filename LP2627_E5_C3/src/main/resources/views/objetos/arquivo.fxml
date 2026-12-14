@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.ArquivoController"
+      spacing="15">
+
+    <Label text="Histórico de objetos arquivados" styleClass="titulo"/>
+    <Label text="Consulta do histórico reservada ao administrador."
+           styleClass="subtitulo"/>
+
+    <VBox styleClass="cartao" VBox.vgrow="ALWAYS">
+
+        <Label text="Objetos arquivados" styleClass="titulo-seccao"/>
+
+        <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colunaId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colunaData" text="Data/hora da perda" prefWidth="160"/>
+                <TableColumn fx:id="colunaMarca" text="Marca" prefWidth="150"/>
+                <TableColumn fx:id="colunaTipo" text="Tipo" prefWidth="150"/>
+                <TableColumn fx:id="colunaCor" text="Cor" prefWidth="120"/>
+                <TableColumn fx:id="colunaEstado" text="Estado" prefWidth="160"/>
+            </columns>
+        </TableView>
+
+        <Label fx:id="mensagem" styleClass="subtitulo"/>
+
+    </VBox>
+
+</VBox>
