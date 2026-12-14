@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.AssociarObjetosController"
+      spacing="15">
+
+    <Label text="Associar objetos" styleClass="titulo"/>
+    <Label text="Selecione um objeto perdido e um objeto encontrado em armazém."
+           styleClass="subtitulo"/>
+
+    <VBox styleClass="cartao" maxWidth="960">
+
+        <Label text="Associação" styleClass="titulo-seccao"/>
+
+        <Label text="Objeto perdido" styleClass="etiqueta"/>
+        <ComboBox fx:id="comboPerdido" maxWidth="Infinity"
+                  promptText="Selecionar objeto perdido"/>
+
+        <Label text="Objeto encontrado" styleClass="etiqueta"/>
+        <ComboBox fx:id="comboEncontrado" maxWidth="Infinity"
+                  promptText="Selecionar objeto em armazém"/>
+
+        <Label fx:id="info" styleClass="caixa-info"
+               wrapText="true" maxWidth="Infinity"
+               text="A carregar o local de trabalho..."/>
+
+        <HBox spacing="10">
+            <Button fx:id="botaoAssociar" text="Associar"
+                    disable="true" onAction="#onAssociar"/>
+            <Button text="Cancelar" styleClass="botao-secundario"
+                    onAction="#onCancelar"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>
