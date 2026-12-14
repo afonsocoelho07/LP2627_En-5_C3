@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.upt.lp.perdidosachadosclient.controller.MenuController"
+    prefWidth="1250"
+    prefHeight="750">
+
+    <left>
+        <VBox styleClass="menu-lateral"
+              prefWidth="250"
+              spacing="15">
+
+            <Label text="UPT"
+                   styleClass="menu-titulo"/>
+
+            <Label text="Perdidos e Achados"
+                   styleClass="menu-titulo"/>
+
+            <Separator/>
+
+            <Label fx:id="labelPerfil"
+                   styleClass="menu-titulo"/>
+
+            <VBox fx:id="menuBotoes"
+                  spacing="8"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Terminar sessão"
+                    styleClass="botao-perigo"
+                    maxWidth="Infinity"
+                    onAction="#onTerminarSessao"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane>
+
+            <top>
+                <HBox styleClass="cabecalho"
+                      alignment="CENTER_LEFT">
+
+                    <Label fx:id="tituloPagina"
+                           text="Dashboard"
+                           styleClass="titulo"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Label fx:id="labelUtilizador"
+                           styleClass="subtitulo"/>
+
+                </HBox>
+            </top>
+
+            <center>
+                <StackPane fx:id="areaConteudo"
+                           styleClass="conteudo"/>
+            </center>
+
+        </BorderPane>
+    </center>
+
+</BorderPane>

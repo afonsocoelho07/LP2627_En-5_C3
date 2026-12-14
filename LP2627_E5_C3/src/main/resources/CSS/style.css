@@ -1,0 +1,270 @@
+/* configuracao geral */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: #F4F6F8;
+}
+
+/* titulos */
+
+.titulo {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17354D;
+}
+
+.subtitulo {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748B;
+}
+
+/* botoes */
+
+.button {
+    -fx-background-color: #176B87;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #12566D;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.botao-secundario {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #17354D;
+}
+
+.botao-secundario:hover {
+    -fx-background-color: #CBD5E1;
+}
+
+.botao-perigo {
+    -fx-background-color: #B94A48;
+    -fx-text-fill: white;
+}
+
+.botao-perigo:hover {
+    -fx-background-color: #963C3A;
+}
+
+/* menu lateral */
+
+.menu-lateral {
+    -fx-background-color: #17354D;
+    -fx-padding: 20;
+    -fx-spacing: 10;
+}
+
+.menu-titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.menu-botao {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-radius: 6;
+    -fx-padding: 12 15;
+}
+
+.menu-botao:hover {
+    -fx-background-color: #24536D;
+}
+
+.menu-botao-ativo {
+    -fx-background-color: #176B87;
+}
+
+/* cabecalho */
+
+.cabecalho {
+    -fx-background-color: white;
+    -fx-padding: 18 25;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+/* conteudo */
+
+.conteudo {
+    -fx-background-color: #F4F6F8;
+    -fx-padding: 25;
+    -fx-spacing: 20;
+}
+
+/* cartoes */
+
+.cartao {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-padding: 20;
+    -fx-spacing: 10;
+}
+
+.cartao-titulo {
+    -fx-font-size: 15px;
+    -fx-text-fill: #64748B;
+}
+
+.cartao-valor {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17354D;
+}
+
+/* campos de formulario */
+
+.text-field,
+.password-field,
+.combo-box,
+.date-picker,
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused,
+.date-picker:focused,
+.text-area:focused {
+    -fx-border-color: #176B87;
+}
+
+/* tabelas */
+
+.table-view,
+.tree-table-view {
+    -fx-background-color: white;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.table-view .column-header,
+.tree-table-view .column-header {
+    -fx-background-color: #17354D;
+    -fx-padding: 10;
+}
+
+.table-view .column-header .label,
+.tree-table-view .column-header .label {
+    -fx-text-fill: white;
+}
+
+.table-row-cell,
+.tree-table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 42px;
+}
+
+.table-row-cell:odd,
+.tree-table-row-cell:odd {
+    -fx-background-color: #F4F6F8;
+}
+
+.table-row-cell:selected,
+.tree-table-row-cell:selected {
+    -fx-background-color: #176B87;
+}
+
+/* login */
+
+.login-lateral {
+    -fx-background-color: #17354D;
+    -fx-padding: 40;
+    -fx-spacing: 20;
+}
+
+.login-formulario {
+    -fx-background-color: white;
+    -fx-padding: 40;
+    -fx-spacing: 15;
+}
+
+/* mensagens */
+
+.mensagem-erro {
+    -fx-text-fill: #B94A48;
+}
+
+.mensagem-sucesso {
+    -fx-text-fill: #27864A;
+}
+/* interface de login */
+
+.login-cabecalho {
+    -fx-background-color: #17354D;
+    -fx-padding: 15 25;
+}
+
+.login-logo {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 19px;
+    -fx-text-fill: white;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 50;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-alignment: CENTER;
+}
+
+.login-universidade {
+    -fx-font-family: "Georgia";
+    -fx-font-size: 26px;
+    -fx-text-fill: white;
+}
+
+.login-titulo {
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.login-descricao {
+    -fx-font-size: 17px;
+    -fx-text-fill: #D5E7ED;
+}
+
+.login-fundo {
+    -fx-background-color: #EBF2F4;
+    -fx-padding: 30;
+}
+
+.login-cartao {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 12;
+    -fx-padding: 25;
+}
+
+.login-cartao .label {
+    -fx-font-weight: bold;
+}
+
+.login-cartao .text-field,
+.login-cartao .password-field,
+.login-cartao .combo-box {
+    -fx-min-height: 42;
+}
+
+.login-cartao .button {
+    -fx-min-height: 42;
+}
