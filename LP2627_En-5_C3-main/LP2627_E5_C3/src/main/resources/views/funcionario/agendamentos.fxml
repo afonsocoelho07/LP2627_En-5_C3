@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.AgendamentosFuncionarioController"
+      spacing="12" styleClass="conteudo" prefWidth="1000" prefHeight="650">
+    <Label text="Agendamentos" styleClass="titulo" />
+    <Label text="Consulte agendamentos e conclua levantamentos do seu local." wrapText="true" />
+    <VBox styleClass="cartao" spacing="10">
+        <Label text="Consultar agendamentos" styleClass="cartao-titulo" />
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <Label text="Início" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+            <Label text="Fim" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+            <HBox spacing="8" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                <DatePicker fx:id="dataInicio" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="horaInicio" promptText="00:00" prefWidth="90" />
+            </HBox>
+            <HBox spacing="8" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <DatePicker fx:id="dataFim" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="horaFim" promptText="23:59" prefWidth="90" />
+            </HBox>
+        </GridPane>
+        <HBox spacing="8">
+            <Button fx:id="botaoPesquisar" text="Pesquisar intervalo" onAction="#onPesquisarIntervalo" />
+            <Button fx:id="botaoFuturos" text="Futuros" styleClass="botao-secundario" onAction="#onFuturos" />
+            <Button fx:id="botaoExpirados" text="Verificar expirados" styleClass="botao-secundario" onAction="#onVerificarExpirados" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="botaoAtualizar" text="Atualizar" styleClass="botao-secundario" onAction="#onAtualizar" />
+        </HBox>
+        <TableView fx:id="tabelaAgendamentos" prefHeight="260" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colunaId" text="ID" prefWidth="65" />
+                <TableColumn fx:id="colunaDataHora" text="Data/hora" prefWidth="190" />
+                <TableColumn fx:id="colunaObjeto" text="Objeto" prefWidth="350" />
+                <TableColumn fx:id="colunaCliente" text="Utilizador" prefWidth="250" />
+            </columns>
+        </TableView>
+        <HBox alignment="CENTER_LEFT">
+            <Button fx:id="botaoConcluir" text="Concluir levantamento" onAction="#onConcluirLevantamento" />
+        </HBox>
+        <Label fx:id="mensagem" wrapText="true" />
+    </VBox>
+</VBox>
