@@ -1,9 +1,10 @@
 package com.upt.lp.perdidosachadosclient.session;
 
 import com.upt.lp.perdidosachadosclient.dto.UtilizadorDTO;
+import com.upt.lp.perdidosachadosclient.util.Perfis;
 
 /**
-  guarda os dados do utilizador autenticado durante a utilização da aplicação
+ * guarda os dados do utilizador autenticado
  */
 public final class Sessao {
 
@@ -17,96 +18,140 @@ public final class Sessao {
     }
 
     /**
-      inicia a sessão com os dados do utilizador
+     * inicia a sessao com os dados do utilizador
      */
-    public static void iniciar(Long id, String nomeUtilizador, String perfilUtilizador) {
+    public static void iniciar(Long id, String nomeUtilizador,
+            String perfilUtilizador) {
+
+        String tipo = Perfis.normalizar(perfilUtilizador);
+
         if (id == null) {
-            throw new IllegalArgumentException("O utilizador autenticado tem de possuir um ID.");
+            throw new IllegalArgumentException(
+                    "O utilizador tem de possuir um ID.");
         }
+
+        if (tipo == null) {
+            throw new IllegalArgumentException(
+                    "Tipo de utilizador desconhecido.");
+        }
+
         utilizadorId = id;
         nome = nomeUtilizador;
-        perfil = normalizarPerfil(perfilUtilizador);
+        perfil = tipo;
         localTrabalhoId = null;
         nomeLocalTrabalho = null;
     }
 
     /**
-      inicia a sessão com os dados do utilizador
+     * inicia a sessao com os dados devolvidos pela api
      */
     public static void iniciar(UtilizadorDTO utilizador) {
+
         if (utilizador == null || utilizador.id() == null) {
-            throw new IllegalArgumentException("A resposta de autenticação não identifica um utilizador.");
+            throw new IllegalArgumentException(
+                    "Resposta de autenticação inválida.");
         }
-        utilizadorId = utilizador.id();
-        nome = utilizador.nomeUtilizador();
-        perfil = normalizarPerfil(utilizador.tipoUtilizador());
+
+        iniciar(
+                utilizador.id(),
+                utilizador.nomeUtilizador(),
+                utilizador.tipoUtilizador());
+
         localTrabalhoId = utilizador.localTrabalhoId();
         nomeLocalTrabalho = utilizador.nomeLocalTrabalho();
     }
 
     /**
-      normaliza o perfil recebido da api para utilização na interface
+     * devolve o nome do perfil apresentado na interface
      */
     public static String normalizarPerfil(String perfilApi) {
-        if (perfilApi == null) return null;
-        String valor = perfilApi.trim();
-        if (valor.equalsIgnoreCase("Admin") || valor.equalsIgnoreCase("Administrador")) {
-            return "Administrador";
+
+        String tipo = Perfis.normalizar(perfilApi);
+
+        if (tipo == null) {
+            return null;
         }
-        if (valor.equalsIgnoreCase("Funcionario") || valor.equalsIgnoreCase("Funcionário")) {
-            return "Funcionário";
-        }
-        if (valor.equalsIgnoreCase("Cliente")) {
-            return "Cliente";
-        }
-        return null;
+
+        return Perfis.nomeApresentado(tipo);
     }
 
     /**
-      converte o perfil da interface para o valor esperado pela api
+     * converte o nome apresentado para o tipo usado na api
      */
     public static String tipoParaApi(String perfilInterface) {
-        String perfilNormalizado = normalizarPerfil(perfilInterface);
-        if (perfilNormalizado == null) {
-            throw new IllegalArgumentException("Perfil de utilizador não suportado.");
+
+        String tipo = Perfis.normalizar(perfilInterface);
+
+        if (tipo != null) {
+            return tipo;
         }
-        return switch (perfilNormalizado) {
-            case "Administrador" -> "Administrador";
-            case "Funcionário" -> "Funcionario";
-            case "Cliente" -> "Cliente";
-            default -> throw new IllegalArgumentException("Perfil de utilizador não suportado.");
-        };
+
+        if ("Administrador".equals(perfilInterface)) {
+            return Perfis.ADMIN;
+        }
+
+        if ("Funcionário".equals(perfilInterface)) {
+            return Perfis.FUNCIONARIO;
+        }
+
+        throw new IllegalArgumentException(
+                "Perfil de utilizador não suportado.");
     }
 
     /**
-      devolve o valor da propriedade indicada pelo nome do método
+     * devolve o identificador do utilizador
      */
-    public static Long getUtilizadorId() { return utilizadorId; }
-    /**
-      devolve o valor da propriedade indicada pelo nome do método
-     */
-    public static String getNome() { return nome; }
-    /**
-      devolve o valor da propriedade indicada pelo nome do método
-     */
-    public static String getPerfil() { return perfil; }
-    /**
-      devolve o valor da propriedade indicada pelo nome do método
-     */
-    public static Long getLocalTrabalhoId() { return localTrabalhoId; }
-    /**
-      devolve o valor da propriedade indicada pelo nome do método
-     */
-    public static String getNomeLocalTrabalho() { return nomeLocalTrabalho; }
-    /**
-      verifica se existe uma sessão iniciada
-     */
-    public static boolean estaAtiva() { return utilizadorId != null; }
+    public static Long getUtilizadorId() {
+        return utilizadorId;
+    }
 
     /**
-      termina a sessão e limpa os dados guardados
+     * devolve o nome do utilizador
+     */
+    public static String getNome() {
+        return nome;
+    }
+
+    /**
+     * devolve o tipo do utilizador na api
+     */
+    public static String getPerfil() {
+        return perfil;
+    }
+
+    /**
+     * devolve o nome do perfil apresentado na interface
+     */
+    public static String getPerfilApresentado() {
+        return normalizarPerfil(perfil);
+    }
+
+    /**
+     * devolve o identificador do local de trabalho
+     */
+    public static Long getLocalTrabalhoId() {
+        return localTrabalhoId;
+    }
+
+    /**
+     * devolve o nome do local de trabalho
+     */
+    public static String getNomeLocalTrabalho() {
+        return nomeLocalTrabalho;
+    }
+
+    /**
+     * verifica se existe uma sessao ativa
+     */
+    public static boolean estaAtiva() {
+        return utilizadorId != null && perfil != null;
+    }
+
+    /**
+     * termina a sessao e limpa os dados
      */
     public static void terminar() {
+
         utilizadorId = null;
         nome = null;
         perfil = null;

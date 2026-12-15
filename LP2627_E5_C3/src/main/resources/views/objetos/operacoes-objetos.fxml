@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.OperacoesObjetosController"
+      spacing="15">
+
+    <Label text="Operações sobre objetos" styleClass="titulo"/>
+    <Label fx:id="labelLocal" styleClass="subtitulo"
+           text="As ações dependem do estado e das regras da API."/>
+
+    <HBox spacing="15">
+
+        <VBox styleClass="cartao" HBox.hgrow="ALWAYS">
+            <Label text="Desassociar" styleClass="titulo-seccao"/>
+            <Label text="Objeto perdido associado" styleClass="etiqueta"/>
+            <ComboBox fx:id="comboDesassociar" maxWidth="Infinity"
+                      promptText="Selecionar objeto associado"/>
+            <Label text="A operação desfaz a ligação existente."
+                   styleClass="caixa-info" wrapText="true" maxWidth="Infinity"/>
+            <Button fx:id="botaoDesassociar" text="Desassociar"
+                    styleClass="botao-secundario"
+                    onAction="#onDesassociar"/>
+        </VBox>
+
+        <VBox styleClass="cartao" HBox.hgrow="ALWAYS">
+            <Label text="Arquivar" styleClass="titulo-seccao"/>
+            <Label text="Objeto concluído" styleClass="etiqueta"/>
+            <ComboBox fx:id="comboArquivar" maxWidth="Infinity"
+                      promptText="Selecionar objeto do local"/>
+            <Label text="Só são arquivados objetos concluídos do local de trabalho."
+                   styleClass="caixa-info" wrapText="true" maxWidth="Infinity"/>
+            <Button fx:id="botaoArquivar" text="Arquivar"
+                    styleClass="botao-secundario"
+                    onAction="#onArquivar"/>
+        </VBox>
+
+    </HBox>
+
+    <VBox styleClass="cartao">
+        <Label text="Doar / eliminar" styleClass="titulo-seccao"/>
+        <Label text="Objeto selecionado" styleClass="etiqueta"/>
+        <TextField fx:id="campoDestino" editable="false" focusTraversable="false"
+                   styleClass="campo-leitura"/>
+        <Label text="O registo é mantido com o estado Doado/Eliminado. A API atualiza automaticamente a localização do objeto."
+               styleClass="caixa-aviso" wrapText="true" maxWidth="Infinity"/>
+        <HBox spacing="10">
+            <Button fx:id="botaoDestino" text="Confirmar destino final"
+                    styleClass="botao-perigo-contorno"
+                    onAction="#onDestinoFinal"/>
+            <Button text="Cancelar" styleClass="botao-secundario"
+                    onAction="#onVoltar"/>
+        </HBox>
+    </VBox>
+
+</VBox>

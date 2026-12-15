@@ -1,24 +1,26 @@
 package com.upt.lp.perdidosachadosclient.util;
 
 import java.io.IOException;
+import java.util.function.Consumer;
 
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
 /**
- * gere a navegacao entre as janelas da aplicacao
+ * trata da navegacao entre paginas e janelas
  */
 public class Navegacao {
 
+    private static StackPane areaConteudo;
+    private static Consumer<String> abrirMenu;
+
     /**
      * abre uma pagina na janela principal
-     *
-     * @param stage janela principal
-     * @param caminho caminho do ficheiro fxml
-     * @throws IOException se ocorrer um erro ao carregar o ficheiro
      */
     public static void abrir(Stage stage, String caminho)
             throws IOException {
@@ -29,7 +31,7 @@ public class Navegacao {
         Scene scene = new Scene(loader.load());
 
         scene.getStylesheets().add(
-                Navegacao.class.getResource("/CSS/style.css")
+                Navegacao.class.getResource("/css/style.css")
                         .toExternalForm());
 
         stage.setScene(scene);
@@ -38,11 +40,6 @@ public class Navegacao {
 
     /**
      * abre uma janela de dialogo
-     *
-     * @param owner janela que abre o dialogo
-     * @param caminho caminho do ficheiro fxml
-     * @param titulo titulo da janela
-     * @throws IOException se ocorrer um erro ao carregar o ficheiro
      */
     public static void abrirDialogo(
             Window owner,
@@ -55,7 +52,7 @@ public class Navegacao {
         Scene scene = new Scene(loader.load());
 
         scene.getStylesheets().add(
-                Navegacao.class.getResource("/CSS/style.css")
+                Navegacao.class.getResource("/css/style.css")
                         .toExternalForm());
 
         Stage dialogo = new Stage();
@@ -66,5 +63,64 @@ public class Navegacao {
         dialogo.setScene(scene);
         dialogo.setResizable(false);
         dialogo.showAndWait();
+    }
+
+    /**
+     * guarda a area central do menu
+     */
+    public static void definirAreaConteudo(StackPane area) {
+        areaConteudo = area;
+    }
+
+    /**
+     * guarda o metodo de navegacao do menu
+     */
+    public static void definirMenu(Consumer<String> metodo) {
+        abrirMenu = metodo;
+    }
+
+    /**
+     * abre uma pagina atraves do menu
+     */
+    public static void abrirPaginaMenu(String nome) {
+
+        if (abrirMenu != null) {
+            abrirMenu.accept(nome);
+        }
+    }
+
+    /**
+     * carrega uma pagina na area central
+     */
+    public static <T> T carregarConteudo(String caminho)
+            throws IOException {
+
+        if (areaConteudo == null) {
+            throw new IOException(
+                    "A área de conteúdo não está disponível");
+        }
+
+        FXMLLoader loader = new FXMLLoader(
+                Navegacao.class.getResource(caminho));
+
+        Parent pagina = loader.load();
+
+        areaConteudo.getChildren().setAll(pagina);
+
+        return loader.getController();
+    }
+
+    /**
+     * apresenta uma pagina ja carregada
+     */
+    public static void mostrarConteudo(Parent pagina)
+            throws IOException {
+
+        if (areaConteudo == null) {
+            throw new IOException(
+                    "A área de conteúdo não está disponível");
+        }
+
+        areaConteudo.getChildren().setAll(pagina);
     }
 }
