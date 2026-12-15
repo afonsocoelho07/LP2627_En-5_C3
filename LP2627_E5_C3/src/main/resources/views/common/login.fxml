@@ -70,11 +70,13 @@
                     <PasswordField fx:id="password"
                                    promptText="Introduzir palavra-passe"/>
 
-                    <Button text="Iniciar sessão"
+                    <Button fx:id="botaoLogin"
+                            text="Iniciar sessão"
                             maxWidth="Infinity"
                             onAction="#onLogin"/>
 
-                    <Button text="Criar conta"
+                    <Button fx:id="botaoCriarConta"
+                            text="Criar conta"
                             styleClass="botao-secundario"
                             maxWidth="Infinity"
                             onAction="#onCriarConta"/>

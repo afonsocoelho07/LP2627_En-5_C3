@@ -1,0 +1,1518 @@
+{
+  "info": {
+    "_postman_id": "c017373d-6bd6-4a3f-9ff3-e5e1dea7ce20",
+    "name": "Equipa05 — David — Utilizadores e Agendamentos C3",
+    "description": "Testes de integração da parte do David Henriques (53709). Contratos verificados no código Java da Componente 2. Pré-condições: API Spring Boot e base de dados em execução; um local com armazém/prateleira disponível; adminId válido para o teste de eliminação protegida. A coleção cria utilizador funcionário e cliente temporários, cria dois objetos/reclamações para preparar o levantamento PRESENCIAL e depois exercita os agendamentos. Os pedidos de Objeto/Reclamação são apenas preparação de dados de teste para demonstrar a integração; as interfaces dessas entidades continuam atribuídas aos respetivos elementos da equipa. Executar pela ordem apresentada. Não executar os pedidos de limpeza antes dos testes de agendamento.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [],
+  "variable": [
+    {
+      "key": "testeFuncionarioId",
+      "value": ""
+    },
+    {
+      "key": "testeClienteId",
+      "value": ""
+    },
+    {
+      "key": "objetoCancelarId",
+      "value": ""
+    },
+    {
+      "key": "reclamacaoCancelarId",
+      "value": ""
+    },
+    {
+      "key": "agendamentoCancelarId",
+      "value": ""
+    },
+    {
+      "key": "objetoConcluirId",
+      "value": ""
+    },
+    {
+      "key": "reclamacaoConcluirId",
+      "value": ""
+    },
+    {
+      "key": "agendamentoConcluirId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 — Preparação e consulta",
+      "description": "Primeiro confirmar a API e um local com armazenamento disponível.",
+      "item": [
+        {
+          "name": "U01 — Consultar edifícios",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/locais",
+            "description": "Escolhe o primeiro local se localId não estiver definido. Confirma que o local escolhido possui armazém e prateleira com capacidade para os objetos de teste."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function pad(n) { return String(n).padStart(2, \"0\"); }",
+                  "function localDate(days, hour) {",
+                  "  const d = new Date(); d.setDate(d.getDate() + days); d.setHours(hour, 0, 0, 0);",
+                  "  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:00:00`;",
+                  "}",
+                  "// Inicialização única dos dados temporários para esta execução da coleção.",
+                  "pm.collectionVariables.set(\"runTag\", String(Date.now()));",
+                  "pm.collectionVariables.set(\"contactoFuncionario\", String(100000000 + Math.floor(Math.random()*899999999)));",
+                  "pm.collectionVariables.set(\"dataFutura\", localDate(2, 14));",
+                  "pm.collectionVariables.set(\"dataReagendar\", localDate(3, 15));",
+                  "pm.collectionVariables.set(\"dataPassada\", localDate(-3, 10));",
+                  "pm.collectionVariables.set(\"inicioIntervalo\", localDate(0, 0));",
+                  "pm.collectionVariables.set(\"fimIntervalo\", localDate(30, 23));",
+                  "for (const key of [\"testeFuncionarioId\", \"testeClienteId\", \"objetoCancelarId\", \"reclamacaoCancelarId\", \"agendamentoCancelarId\", \"objetoConcluirId\", \"reclamacaoConcluirId\", \"agendamentoConcluirId\"]) { pm.collectionVariables.unset(key); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const locais = pm.response.json();",
+                  "pm.test(\"Resposta é uma lista\", () => pm.expect(locais).to.be.an(\"array\"));",
+                  "if (!pm.environment.get(\"localId\") && locais.length) {",
+                  "  pm.environment.set(\"localId\", String(locais[0].id));",
+                  "}",
+                  "console.log(\"localId usado: \" + pm.environment.get(\"localId\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U02 — Listar utilizadores",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"A resposta é uma lista\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U03 — Listar funcionários",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/tipo/Funcionario",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"A resposta é uma lista\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 — Criar funcionário temporário e atribuir edifício",
+      "description": "Testa criação, PATCH para atribuir local, PATCH para remover a atribuição e nova atribuição ao mesmo edifício.",
+      "item": [
+        {
+          "name": "U04 — Criar funcionário de teste",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores",
+            "description": "Cria uma conta temporária sem edifício atribuído.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoUtilizador\": \"Funcionario\",\n  \"nomeUtilizador\": \"Funcionário Teste David\",\n  \"email\": \"david.func.{{runTag}}@example.test\",\n  \"password\": \"Teste_C3_2026!\",\n  \"contacto\": {{contactoFuncionario}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"runTag\")) {",
+                  "  const tag = String(Date.now());",
+                  "  pm.collectionVariables.set(\"runTag\", tag);",
+                  "  pm.collectionVariables.set(\"contactoFuncionario\", String(100000000 + Math.floor(Math.random()*899999999)));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const u = pm.response.json();",
+                  "pm.test(\"É funcionário\", () => pm.expect(u.tipoUtilizador.toLowerCase()).to.include(\"func\"));",
+                  "pm.collectionVariables.set(\"testeFuncionarioId\", String(u.id));",
+                  "pm.test(\"A resposta não devolve palavra-passe\", () => pm.expect(u.password).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U05 — Atribuir funcionário ao edifício",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{testeFuncionarioId}}/local-trabalho?localTrabalhoId={{localId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const u = pm.response.json();",
+                  "pm.test(\"Local de trabalho atribuído\", () => pm.expect(String(u.localTrabalhoId)).to.eql(String(pm.collectionVariables.get(\"localId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U06 — Remover atribuição (teste PATCH sem query)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{testeFuncionarioId}}/local-trabalho",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const u = pm.response.json();",
+                  "pm.test(\"Local removido\", () => pm.expect(u.localTrabalhoId).to.be.oneOf([null, undefined]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U07 — Reatribuir funcionário para testes de agendamento",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{testeFuncionarioId}}/local-trabalho?localTrabalhoId={{localId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const u = pm.response.json();",
+                  "pm.test(\"Funcionário ficou associado ao edifício escolhido\", () => pm.expect(String(u.localTrabalhoId)).to.eql(String(pm.collectionVariables.get(\"localId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U07b — Atribuir ID de edifício inexistente (inválido)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{testeFuncionarioId}}/local-trabalho?localTrabalhoId=999999999",
+            "description": "Teste negativo; o ID 999999999 deve ser inexistente nesta base de dados."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Local inexistente devolve HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U08 — Consultar funcionário criado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{testeFuncionarioId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ID corresponde ao criado\", () => pm.expect(String(pm.response.json().id)).to.eql(String(pm.collectionVariables.get(\"testeFuncionarioId\"))));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 — Criar cliente, login e validações",
+      "description": "Testa criação, login por email/contacto, credenciais inválidas e unicidade. O cliente temporário também será usado na preparação integrada dos agendamentos.",
+      "item": [
+        {
+          "name": "U09 — Criar cliente temporário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoUtilizador\": \"Cliente\",\n  \"nomeUtilizador\": \"Cliente Teste David\",\n  \"email\": \"david.cliente.{{runTag}}@example.test\",\n  \"password\": \"Teste_C3_2026!\",\n  \"contacto\": {{contactoCliente}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"runTag\")) {",
+                  "  const tag = String(Date.now()); pm.collectionVariables.set(\"runTag\", tag);",
+                  "}",
+                  "if (!pm.collectionVariables.get(\"contactoCliente\")) {",
+                  "  pm.collectionVariables.set(\"contactoCliente\", String(100000000 + Math.floor(Math.random()*899999999)));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const u = pm.response.json();",
+                  "pm.collectionVariables.set(\"testeClienteId\", String(u.id));",
+                  "pm.test(\"Perfil criado é Cliente\", () => pm.expect(u.tipoUtilizador).to.eql(\"Cliente\"));",
+                  "pm.test(\"A resposta não devolve palavra-passe\", () => pm.expect(u.password).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U10 — Login por email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/login",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificador\": \"david.cliente.{{runTag}}@example.test\",\n  \"password\": \"Teste_C3_2026!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const u = pm.response.json();",
+                  "pm.test(\"Perfil devolvido é Cliente\", () => pm.expect(u.tipoUtilizador).to.eql(\"Cliente\"));",
+                  "pm.test(\"Resposta não expõe palavra-passe\", () => pm.expect(u.password).to.be.null);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U11 — Login por contacto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/login",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificador\": \"{{contactoCliente}}\",\n  \"password\": \"Teste_C3_2026!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ID é o cliente temporário\", () => pm.expect(String(pm.response.json().id)).to.eql(String(pm.collectionVariables.get(\"testeClienteId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U12 — Login com palavra-passe errada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/login",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identificador\": \"david.cliente.{{runTag}}@example.test\",\n  \"password\": \"PalavraErrada_000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Credenciais inválidas devolvem HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U13 — Email/contacto duplicados",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoUtilizador\": \"Cliente\",\n  \"nomeUtilizador\": \"Duplicado David\",\n  \"email\": \"david.cliente.{{runTag}}@example.test\",\n  \"password\": \"Teste_C3_2026!\",\n  \"contacto\": {{contactoCliente}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Duplicado devolve HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U13b — Criar utilizador sem email (inválido)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoUtilizador\": \"Cliente\",\n  \"nomeUtilizador\": \"Cliente Sem Email\",\n  \"password\": \"Teste_C3_2026!\",\n  \"contacto\": 123456789\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/utilizadores"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Campo obrigatório em falta devolve HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U14 — Consultar os agendamentos do cliente temporário (lista vazia inicialmente)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/utilizador/{{testeClienteId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta é uma lista\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 — Preparação integrada do levantamento presencial",
+      "description": "Executar só num ambiente de teste com um edifício que tenha armazém e prateleira disponível. Os pedidos de objeto/reclamação são seed de teste; não representam novos ecrãs atribuídos ao David.",
+      "item": [
+        {
+          "name": "A01 — Criar objeto encontrado para cancelamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/objetos/encontrados",
+            "description": "Pedido de preparação de dados: a API coloca o objeto no edifício do funcionário e numa prateleira disponível.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dataHoraPerda\": \"{{dataPassada}}\",\n  \"marca\": \"DavidC3Cancelamento\",\n  \"tipo\": \"Carteira\",\n  \"cor\": \"Preto\",\n  \"utilizadorId\": {{testeFuncionarioId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"objetoCancelarId\", String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A02 — Criar reclamação Pendente para objeto de cancelamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reclamacoes",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"detalhes\": \"Reclamação de teste de integração C3 — cancelamento\",\n  \"estado\": \"Pendente\",\n  \"utilizadorId\": {{testeClienteId}},\n  \"objetoId\": {{objetoCancelarId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"reclamacaoCancelarId\", String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A03 — Aprovar reclamação de teste",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reclamacoes/{{reclamacaoCancelarId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Aprovada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Estado ficou Aprovada\", () => pm.expect(pm.response.json().estado.toLowerCase()).to.eql(\"aprovada\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A04 — Selecionar levantamento presencial",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reclamacoes/{{reclamacaoCancelarId}}/levantamento/presencial?utilizadorId={{testeClienteId}}&localId={{localId}}",
+            "description": "Simula o passo do fluxo de reclamações que pertence à interface do Diogo. É uma pré-condição para criar o agendamento."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A05 — Criar segundo objeto encontrado para conclusão",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/objetos/encontrados",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dataHoraPerda\": \"{{dataPassada}}\",\n  \"marca\": \"DavidC3Conclusao\",\n  \"tipo\": \"Carteira\",\n  \"cor\": \"Azul\",\n  \"utilizadorId\": {{testeFuncionarioId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"objetoConcluirId\", String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A06 — Criar reclamação Pendente para objeto de conclusão",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reclamacoes",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"detalhes\": \"Reclamação de teste de integração C3 — conclusão\",\n  \"estado\": \"Pendente\",\n  \"utilizadorId\": {{testeClienteId}},\n  \"objetoId\": {{objetoConcluirId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"reclamacaoConcluirId\", String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A07 — Aprovar segunda reclamação",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reclamacoes/{{reclamacaoConcluirId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Aprovada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A08 — Selecionar levantamento presencial para segundo objeto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reclamacoes/{{reclamacaoConcluirId}}/levantamento/presencial?utilizadorId={{testeClienteId}}&localId={{localId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 — Agendamento do cliente: criar, consultar, reagendar e cancelar",
+      "description": "Criação e reagendamento usam parâmetros na query string, não corpo JSON. DELETE devolve HTTP 200 com mensagem; não é 204.",
+      "item": [
+        {
+          "name": "G00 — Tentar criar agendamento no passado (inválido)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos?objetoId={{objetoCancelarId}}&utilizadorId={{testeClienteId}}&dataHora={{dataPassada}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Data passada devolve HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "G01 — Criar agendamento válido (objeto presencial 1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos?objetoId={{objetoCancelarId}}&utilizadorId={{testeClienteId}}&dataHora={{dataFutura}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"A criação devolve HTTP 201 (contrato do controller)\", () => pm.response.to.have.status(201));",
+                  "const a = pm.response.json();",
+                  "pm.collectionVariables.set(\"agendamentoCancelarId\", String(a.id));",
+                  "pm.test(\"DTO inclui o objeto escolhido\", () => pm.expect(String(a.objetoId)).to.eql(String(pm.collectionVariables.get(\"objetoCancelarId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "G02 — Consultar agendamento criado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/{{agendamentoCancelarId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ID corresponde ao criado\", () => pm.expect(String(pm.response.json().id)).to.eql(String(pm.collectionVariables.get(\"agendamentoCancelarId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "G03 — Consultar apenas agendamentos do cliente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/utilizador/{{testeClienteId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const lista = pm.response.json();",
+                  "pm.test(\"É uma lista\", () => pm.expect(lista).to.be.an(\"array\"));",
+                  "pm.test(\"Cada registo pertence ao cliente indicado\", () => lista.forEach(a => pm.expect(String(a.utilizadorId)).to.eql(String(pm.collectionVariables.get(\"testeClienteId\")))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "G04 — Reagendar para o passado (inválido)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/{{agendamentoCancelarId}}?novaDataHora={{dataPassada}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Data passada devolve HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "G05 — Reagendar para data futura (válido)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/{{agendamentoCancelarId}}?novaDataHora={{dataReagendar}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Data foi atualizada\", () => pm.expect(pm.response.json().dataHora).to.eql(pm.collectionVariables.get(\"dataReagendar\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "G06 — Cancelar agendamento (confirmar pelo cliente)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/{{agendamentoCancelarId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cancelamento devolve HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"API confirma cancelamento\", () => pm.expect(pm.response.text()).to.include(\"cancelado\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "G07 — Confirmar que o agendamento foi removido",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/{{agendamentoCancelarId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Agendamento removido devolve HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 — Agendamento do funcionário: conclusão e controlo de edifício",
+      "description": "A API verifica perfil e edifício do funcionário. O endpoint marca o objeto como Concluído, liberta a prateleira e remove o agendamento.",
+      "item": [
+        {
+          "name": "F01 — Criar segundo agendamento para conclusão",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos?objetoId={{objetoConcluirId}}&utilizadorId={{testeClienteId}}&dataHora={{dataFutura}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"agendamentoConcluirId\", String(pm.response.json().id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F02 — Cliente tenta concluir (inválido: não é funcionário)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/{{agendamentoConcluirId}}/concluir?funcionarioId={{testeClienteId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cliente não autorizado devolve HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F03 — Funcionário do edifício conclui levantamento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/{{agendamentoConcluirId}}/concluir?funcionarioId={{testeFuncionarioId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Conclusão válida devolve HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"A API confirma conclusão\", () => pm.expect(pm.response.text().toLowerCase()).to.include(\"concluido\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F04 — Confirmar objeto concluído",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/objetos/{{objetoConcluirId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Estado do objeto é Concluído\", () => pm.expect(pm.response.json().estado.toLowerCase()).to.eql(\"concluído\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F05 — Agendamento concluído deixou de existir",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/agendamentos/{{agendamentoConcluirId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Agendamento removido após levantamento devolve HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 — Consultas do funcionário e processamento de expirados",
+      "description": "Testa as consultas suportadas pelo ecrã do funcionário. A operação POST /api/agendamentos/expirados é global: processa registos de todo o sistema e pode alterar o estado de objetos. Por segurança, fica ignorada por omissão; para a executar intencionalmente, definir executarExpirados=SIM no ambiente.",
+      "item": [
+        {
+          "name": "F06 — Consultar por intervalo (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agendamentos/intervalo?inicio={{inicioIntervalo}}&fim={{fimIntervalo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agendamentos",
+                "intervalo"
+              ],
+              "query": [
+                {
+                  "key": "inicio",
+                  "value": "{{inicioIntervalo}}"
+                },
+                {
+                  "key": "fim",
+                  "value": "{{fimIntervalo}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta é uma lista\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F07 — Consultar agendamentos futuros (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agendamentos/futuros",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agendamentos",
+                "futuros"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Resposta é uma lista\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F08 — Processar expirados (POST — executar apenas conscientemente)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "ATENÇÃO: operação global e mutável. O serviço processa todos os agendamentos com data anterior a agora menos um dia, não apenas os do local selecionado. Por omissão, este pedido é ignorado. Definir executarExpirados=SIM no ambiente Postman apenas quando a equipa aceitar o efeito sobre os dados da base de dados.",
+            "url": {
+              "raw": "{{baseUrl}}/api/agendamentos/expirados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "agendamentos",
+                "expirados"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get(\"executarExpirados\") !== \"SIM\") {",
+                  "  console.warn(\"Pedido ignorado: definir executarExpirados=SIM para confirmar a operação global.\");",
+                  "  pm.execution.skipRequest();",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const total = Number(pm.response.text());",
+                  "pm.test(\"Resposta é um número de registos processados\", () => pm.expect(Number.isInteger(total)).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08 — Eliminações e limpeza dos dados temporários",
+      "description": "Executar no final. A API pode impedir a eliminação de uma conta que ainda tenha objeto num cacifo ocupado; este conjunto não cria reservas Locky.",
+      "item": [
+        {
+          "name": "U15 — Tentar eliminar Administrador (inválido)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{adminId}}",
+            "description": "Definir adminId no ambiente antes de executar."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"API impede eliminar Administrador (HTTP 403)\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U16 — Eliminar cliente temporário",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{testeClienteId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U17 — Confirmar eliminação do cliente temporário",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{testeClienteId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Utilizador eliminado devolve HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U18 — Eliminar funcionário temporário",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{testeFuncionarioId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "U19 — Confirmar eliminação do funcionário temporário",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/utilizadores/{{testeFuncionarioId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Funcionário eliminado devolve HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

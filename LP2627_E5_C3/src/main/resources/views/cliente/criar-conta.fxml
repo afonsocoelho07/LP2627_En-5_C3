@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.upt.lp.perdidosachadosclient.controller.CriarContaController"
+            prefWidth="850" prefHeight="650">
+    <top>
+        <HBox styleClass="login-cabecalho" alignment="CENTER_LEFT" spacing="15">
+            <Label text="UPT" styleClass="login-logo" />
+            <Label text="Perdidos e Achados" styleClass="menu-titulo" />
+        </HBox>
+    </top>
+    <center>
+        <VBox alignment="CENTER" styleClass="login-fundo">
+            <VBox styleClass="login-cartao" maxWidth="460" spacing="12">
+                <padding><Insets top="25" right="30" bottom="25" left="30" /></padding>
+                <Label text="Criar conta de cliente" styleClass="titulo" />
+                <Label text="Nome completo" />
+                <TextField fx:id="nome" promptText="Nome" />
+                <Label text="Email" />
+                <TextField fx:id="email" promptText="nome@exemplo.pt" />
+                <Label text="Contacto" />
+                <TextField fx:id="contacto" promptText="9 algarismos" />
+                <Label text="Palavra-passe" />
+                <PasswordField fx:id="password" promptText="Palavra-passe" />
+                <Label text="O perfil será criado como Cliente." wrapText="true" />
+                <Label fx:id="mensagem" styleClass="mensagem-erro" wrapText="true" />
+                <Button fx:id="botaoCriar" text="Criar conta" maxWidth="Infinity" onAction="#onCriar" />
+                <Button text="Voltar ao login" styleClass="botao-secundario" maxWidth="Infinity" onAction="#onVoltar" />
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
