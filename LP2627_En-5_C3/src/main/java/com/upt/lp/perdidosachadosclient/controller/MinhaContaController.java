@@ -22,14 +22,22 @@ import javafx.stage.Stage;
  */
 public class MinhaContaController {
 
+    /** campo do nome do utilizador */
     @FXML private Label nome;
+    /** campo do email do utilizador */
     @FXML private Label email;
+    /** campo do contacto do utilizador */
     @FXML private Label contacto;
+    /** campo do perfil do utilizador */
     @FXML private Label perfil;
+    /** campo do local de trabalho */
     @FXML private Label localTrabalho;
+    /** texto que apresenta as mensagens da operacao */
     @FXML private Label mensagem;
+    /** botao que elimina o registo selecionado ou a conta */
     @FXML private Button botaoEliminar;
 
+    /** servico que comunica com a api */
     private final ApiService apiService = new ApiService();
 
     /**
@@ -53,6 +61,12 @@ public class MinhaContaController {
         // a conta so pode ser eliminada depois de os dados serem lidos
         botaoEliminar.setDisable(true);
         Task<UtilizadorDTO> task = new Task<>() {
+            /**
+             * consulta os dados do utilizador
+             *
+             * @return dados da conta autenticada
+             * @throws Exception quando o pedido falha
+             */
             @Override protected UtilizadorDTO call() throws Exception {
                 String json = apiService.get("/api/utilizadores/" + id);
                 return JsonUtil.MAPPER.readValue(json, UtilizadorDTO.class);
@@ -93,6 +107,12 @@ public class MinhaContaController {
         // impede que o pedido seja enviado duas vezes
         botaoEliminar.setDisable(true);
         Task<Void> task = new Task<>() {
+            /**
+             * envia o pedido de eliminacao da conta
+             *
+             * @return nulo quando a eliminacao termina
+             * @throws Exception quando o pedido falha
+             */
             @Override protected Void call() throws Exception {
                 apiService.delete("/api/utilizadores/" + id);
                 return null;
@@ -122,11 +142,17 @@ public class MinhaContaController {
 
     /**
      * obtem um valor textual seguro para apresentacao ou validacao
+     *
+     * @param valor valor recebido
+     * @return texto recebido ou texto vazio
      */
     private String texto(String valor) { return valor == null || valor.isBlank() ? "—" : valor; }
 
     /**
      * apresenta uma mensagem de erro ao utilizador
+     *
+     * @param titulo titulo da mensagem ou janela
+     * @param erro erro recebido durante a operacao
      */
     private void mostrarErro(String titulo, Throwable erro) {
         mensagem.setText(erro == null ? titulo : Alertas.mensagem(erro));

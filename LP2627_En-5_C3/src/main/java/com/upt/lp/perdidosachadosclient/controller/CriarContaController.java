@@ -23,14 +23,22 @@ import javafx.stage.Stage;
  */
 public class CriarContaController {
 
+    /** campo do nome do utilizador */
     @FXML private TextField nome;
+    /** campo do email do utilizador */
     @FXML private TextField email;
+    /** campo do contacto do utilizador */
     @FXML private TextField contacto;
+    /** campo da palavra passe */
     @FXML private PasswordField password;
+    /** texto que apresenta as mensagens da operacao */
     @FXML private Label mensagem;
+    /** botao que confirma a criacao */
     @FXML private Button botaoCriar;
+    /** botao que regressa a pagina anterior */
     @FXML private Button botaoVoltar;
 
+    /** servico que comunica com a api */
     private final ApiService apiService = new ApiService();
 
     /**
@@ -72,6 +80,12 @@ public class CriarContaController {
         mensagem.setText("A criar conta de cliente...");
 
         Task<Void> task = new Task<>() {
+            /**
+             * envia o pedido de criacao da conta
+             *
+             * @return nulo quando a criacao termina
+             * @throws Exception quando o pedido falha
+             */
             @Override protected Void call() throws Exception {
                 apiService.post("/api/utilizadores", JsonUtil.MAPPER.writeValueAsString(pedido));
                 return null;
@@ -119,6 +133,9 @@ public class CriarContaController {
 
     /**
      * obtem um valor textual seguro para apresentacao ou validacao
+     *
+     * @param campo campo de texto consultado
+     * @return texto do campo sem espacos no inicio ou no fim
      */
     private String campo(TextField campo) {
         return campo.getText() == null ? "" : campo.getText().trim();

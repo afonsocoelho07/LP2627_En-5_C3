@@ -40,30 +40,50 @@ import javafx.util.StringConverter;
  */
 public class AgendamentosClienteController {
 
+    /** tabela que apresenta os agendamentos */
     @FXML private TableView<AgendamentoDTO> tabelaAgendamentos;
+    /** coluna do identificador */
     @FXML private TableColumn<AgendamentoDTO, Long> colunaId;
+    /** coluna da data e hora do agendamento */
     @FXML private TableColumn<AgendamentoDTO, String> colunaDataHora;
+    /** coluna do objeto do agendamento */
     @FXML private TableColumn<AgendamentoDTO, String> colunaObjeto;
+    /** coluna do local */
     @FXML private TableColumn<AgendamentoDTO, String> colunaLocal;
+    /** seletor dos objetos que podem ser levantados */
     @FXML private ComboBox<ObjetoDTO> objetoDisponivel;
+    /** campo da data do novo agendamento */
     @FXML private DatePicker dataNova;
+    /** campo da hora do novo agendamento */
     @FXML private TextField horaNova;
+    /** campo da nova data do agendamento selecionado */
     @FXML private DatePicker dataReagendar;
+    /** campo da nova hora do agendamento selecionado */
     @FXML private TextField horaReagendar;
+    /** texto que apresenta as mensagens da operacao */
     @FXML private Label mensagem;
+    /** botao que atualiza os dados da pagina */
     @FXML private Button botaoAtualizar;
+    /** botao que cria um agendamento */
     @FXML private Button botaoCriarAgendamento;
+    /** botao que altera a data e hora do agendamento */
     @FXML private Button botaoReagendar;
+    /** botao que cancela o agendamento */
     @FXML private Button botaoCancelarAgendamento;
 
+    /** servico que comunica com a api */
     private final ApiService apiService = new ApiService();
 
     /** indica se existe um pedido a api em curso */
     private boolean ocupado;
+    /** formato da data e hora apresentada na tabela */
     private static final DateTimeFormatter FORMATO_TABELA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     /**
      * dados lidos da api numa unica task
+     *
+     * @param meusAgendamentos lista dos agendamentos do cliente
+     * @param objetosElegiveis lista dos objetos autorizados
      */
     private record Dados(List<AgendamentoDTO> meusAgendamentos, List<ObjetoDTO> objetosElegiveis) { }
 
@@ -77,7 +97,19 @@ public class AgendamentosClienteController {
         colunaObjeto.setCellValueFactory(c -> new SimpleObjectProperty<>(texto(c.getValue().objetoDescricao())));
         colunaLocal.setCellValueFactory(c -> new SimpleObjectProperty<>(texto(c.getValue().localRecolha())));
         objetoDisponivel.setConverter(new StringConverter<>() {
+            /**
+             * apresenta a descricao do objeto selecionado
+             *
+             * @param objeto objeto que sera apresentado
+             * @return descricao do objeto ou indicacao para selecionar
+             */
             @Override public String toString(ObjetoDTO objeto) { return objeto == null ? "Selecionar objeto autorizado" : objeto.descricao(); }
+            /**
+             * nao converte texto livre em registos do seletor
+             *
+             * @param value texto recebido
+             * @return nulo porque a conversao nao e utilizada
+             */
             @Override public ObjetoDTO fromString(String value) { return null; }
         });
         tabelaAgendamentos.getSelectionModel().selectedItemProperty().addListener((obs, antigo, atual) -> preencherReagendamento(atual));
@@ -127,6 +159,9 @@ public class AgendamentosClienteController {
         Task<Dados> task = new Task<>() {
             /**
              * executa a operacao de comunicacao com a api
+             *
+             * @return dados consultados na api
+             * @throws Exception quando o pedido falha
              */
             @Override
             protected Dados call() throws Exception {
@@ -272,6 +307,8 @@ public class AgendamentosClienteController {
 
     /**
      * preenche os campos com os dados do agendamento selecionado
+     *
+     * @param agendamento agendamento selecionado
      */
     private void preencherReagendamento(AgendamentoDTO agendamento) {
         if (agendamento == null || agendamento.dataHora() == null) return;
@@ -281,6 +318,10 @@ public class AgendamentosClienteController {
 
     /**
      * combina a data e a hora introduzidas pelo utilizador
+     *
+     * @param data campo da data
+     * @param hora campo da hora
+     * @return data e hora escolhidas
      */
     private LocalDateTime obterDataHora(DatePicker data, TextField hora) {
         if (data.getValue() == null) throw new IllegalArgumentException("Selecione uma data.");
@@ -294,11 +335,23 @@ public class AgendamentosClienteController {
         }
     }
 
+    /** representa uma operacao de agendamento que pode falhar */
     @FunctionalInterface
-    private interface Operacao { Void executar() throws Exception; }
+    private interface Operacao { 
+        /**
+         * executa a operacao de agendamento
+         *
+         * @return resultado da operacao
+         * @throws Exception quando a operacao falha
+         */
+        Void executar() throws Exception; }
 
     /**
      * executa uma operacao assincrona e apresenta o resultado
+     *
+     * @param emCurso mensagem apresentada durante o pedido
+     * @param sucesso mensagem apresentada apos o sucesso
+     * @param operacao operacao a executar em segundo plano
      */
     private void executarOperacao(String emCurso, String sucesso, Operacao operacao) {
         // nao inicia um segundo pedido enquanto outro decorre
@@ -306,6 +359,12 @@ public class AgendamentosClienteController {
         mensagem.setText(emCurso);
         definirOcupado(true);
         Task<Void> task = new Task<>() {
+            /**
+             * executa a operacao de agendamento
+             *
+             * @return resultado da operacao
+             * @throws Exception quando o pedido falha
+             */
             @Override protected Void call() throws Exception { return operacao.executar(); }
         };
         task.setOnSucceeded(event -> {
@@ -325,15 +384,24 @@ public class AgendamentosClienteController {
 
     /**
      * formata a data e hora para apresentacao na tabela
+     *
+     * @param dataHora data e hora a apresentar
+     * @return data e hora formatadas
      */
     private String formatar(LocalDateTime dataHora) { return dataHora == null ? "—" : dataHora.format(FORMATO_TABELA); }
     /**
      * obtem um valor textual seguro para apresentacao ou validacao
+     *
+     * @param valor valor recebido
+     * @return texto recebido ou texto vazio
      */
     private static String texto(String valor) { return valor == null ? "" : valor; }
 
     /**
      * apresenta uma mensagem de erro ao utilizador
+     *
+     * @param titulo titulo da mensagem ou janela
+     * @param erro erro recebido durante a operacao
      */
     private void mostrarErro(String titulo, Throwable erro) {
         mensagem.setText(erro == null ? titulo : Alertas.mensagem(erro));
@@ -345,6 +413,9 @@ public class AgendamentosClienteController {
 
     /**
      * codifica um valor para utilizacao num parametro de endereco
+     *
+     * @param valor valor recebido
+     * @return valor preparado para o endereco do pedido
      */
     private String codificarParametro(String valor) {
         return URLEncoder.encode(valor, StandardCharsets.UTF_8);

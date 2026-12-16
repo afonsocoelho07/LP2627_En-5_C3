@@ -109,6 +109,12 @@ public class LoginController {
 
         Task<UtilizadorDTO> task = new Task<>() {
 
+            /**
+             * envia o pedido de autenticacao
+             *
+             * @return dados do utilizador autenticado
+             * @throws Exception quando o pedido falha
+             */
             @Override
             protected UtilizadorDTO call() throws Exception {
 

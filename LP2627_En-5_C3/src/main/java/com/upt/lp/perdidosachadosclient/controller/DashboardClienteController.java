@@ -2,6 +2,7 @@ package com.upt.lp.perdidosachadosclient.controller;
 
 import com.upt.lp.perdidosachadosclient.dto.ObjetoDTO;
 import com.upt.lp.perdidosachadosclient.service.ObjetoService;
+import com.upt.lp.perdidosachadosclient.service.ReclamacaoService;
 import com.upt.lp.perdidosachadosclient.session.Sessao;
 import com.upt.lp.perdidosachadosclient.util.Alertas;
 import com.upt.lp.perdidosachadosclient.util.CelulaEstado;
@@ -20,7 +21,7 @@ import javafx.scene.control.TableView;
 /**
  * controller da area do cliente
  * mostra os objetos do cliente e os acessos rapidos
- * o indicador das reclamacoes fica preparado para o diogo cardoso
+ * mostra tambem o numero de reclamacoes do cliente
  */
 public class DashboardClienteController {
 
@@ -30,7 +31,7 @@ public class DashboardClienteController {
     /** numero de objetos do cliente */
     @FXML private Label valorObjetos;
 
-    /** indicador das reclamacoes preparado para integracao */
+    /** numero de reclamacoes do cliente */
     @FXML private Label valorReclamacoes;
 
     /** tabela dos objetos do cliente */
@@ -81,6 +82,11 @@ public class DashboardClienteController {
         tabela.setPlaceholder(new Label("A carregar objetos..."));
 
         Long clienteId = Sessao.getUtilizadorId();
+
+        TarefaApi.executar("dashboard-reclamacoes",
+                () -> new ReclamacaoService().listarDoCliente(clienteId),
+                reclamacoes -> valorReclamacoes.setText(String.valueOf(reclamacoes.size())),
+                erro -> valorReclamacoes.setText("--"));
 
         // relacao um para muitos entre utilizador e objetos
         TarefaApi.executar("dashboard-cliente",

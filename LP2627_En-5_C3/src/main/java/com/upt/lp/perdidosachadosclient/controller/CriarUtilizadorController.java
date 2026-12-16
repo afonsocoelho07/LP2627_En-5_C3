@@ -27,16 +27,26 @@ import javafx.util.StringConverter;
  */
 public class CriarUtilizadorController {
 
+    /** campo do nome do utilizador */
     @FXML private TextField nome;
+    /** campo do email do utilizador */
     @FXML private TextField email;
+    /** campo do contacto do utilizador */
     @FXML private TextField contacto;
+    /** campo da palavra passe */
     @FXML private PasswordField password;
+    /** seletor do tipo de utilizador */
     @FXML private ComboBox<String> tipoUtilizador;
+    /** texto que identifica o campo do local de trabalho */
     @FXML private Label labelLocal;
+    /** campo do local de trabalho */
     @FXML private ComboBox<LocalResumoDTO> localTrabalho;
+    /** texto que apresenta as mensagens da operacao */
     @FXML private Label mensagem;
+    /** botao que confirma a criacao */
     @FXML private Button botaoCriar;
 
+    /** servico que comunica com a api */
     private final ApiService apiService = new ApiService();
 
     /**
@@ -50,7 +60,19 @@ public class CriarUtilizadorController {
                 Perfis.nomeApresentado(Perfis.ADMIN));
         tipoUtilizador.setValue(Perfis.nomeApresentado(Perfis.FUNCIONARIO));
         localTrabalho.setConverter(new StringConverter<>() {
+            /**
+             * apresenta a descricao do local selecionado
+             *
+             * @param local local que sera apresentado
+             * @return descricao do local ou indicacao para selecionar
+             */
             @Override public String toString(LocalResumoDTO local) { return local == null ? "Sem local atribuído" : local.toString(); }
+            /**
+             * nao converte texto livre em registos do seletor
+             *
+             * @param value texto recebido
+             * @return nulo porque a conversao nao e utilizada
+             */
             @Override public LocalResumoDTO fromString(String value) { return null; }
         });
         tipoUtilizador.setOnAction(event -> atualizarCampoLocal());
@@ -76,6 +98,12 @@ public class CriarUtilizadorController {
      */
     private void carregarLocais() {
         Task<List<LocalResumoDTO>> task = new Task<>() {
+            /**
+             * consulta os locais de trabalho
+             *
+             * @return lista dos locais
+             * @throws Exception quando o pedido falha
+             */
             @Override protected List<LocalResumoDTO> call() throws Exception {
                 String json = apiService.get("/api/locais");
                 return JsonUtil.MAPPER.readValue(json, new TypeReference<List<LocalResumoDTO>>() {});
@@ -130,6 +158,12 @@ public class CriarUtilizadorController {
         // impede que a mesma conta seja enviada duas vezes
         botaoCriar.setDisable(true);
         Task<Void> task = new Task<>() {
+            /**
+             * envia o pedido de criacao do utilizador
+             *
+             * @return nulo quando a criacao termina
+             * @throws Exception quando o pedido falha
+             */
             @Override protected Void call() throws Exception {
                 apiService.post("/api/utilizadores", JsonUtil.MAPPER.writeValueAsString(pedido));
                 return null;
@@ -159,6 +193,9 @@ public class CriarUtilizadorController {
 
     /**
      * obtem um valor textual seguro para apresentacao ou validacao
+     *
+     * @param campo campo de texto consultado
+     * @return texto do campo sem espacos no inicio ou no fim
      */
     private String valor(TextField campo) { return campo.getText() == null ? "" : campo.getText().trim(); }
 
@@ -171,6 +208,9 @@ public class CriarUtilizadorController {
 
     /**
      * apresenta uma mensagem de erro ao utilizador
+     *
+     * @param titulo titulo da mensagem ou janela
+     * @param erro erro recebido durante a operacao
      */
     private void mostrarErro(String titulo, Throwable erro) {
         mensagem.setText(erro == null ? titulo : Alertas.mensagem(erro));

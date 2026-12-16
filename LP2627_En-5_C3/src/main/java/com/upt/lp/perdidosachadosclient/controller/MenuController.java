@@ -273,6 +273,24 @@ public class MenuController {
     }
 
     /**
+     * devolve a pagina de reclamacoes do perfil atual
+     *
+     * @return caminho do fxml ou null para o administrador
+     */
+    private String paginaReclamacoes() {
+
+        if (Perfis.CLIENTE.equals(perfilAtual)) {
+            return "/views/reclamacao/minhas_reclamacoes.fxml";
+        }
+
+        if (Perfis.FUNCIONARIO.equals(perfilAtual)) {
+            return "/views/reclamacao/gestao_reclamacoes_funcionario.fxml";
+        }
+
+        return null;
+    }
+
+    /**
      * apresenta a pagina selecionada
      * so abre paginas que existem no menu do perfil
      *
@@ -307,6 +325,14 @@ public class MenuController {
         } else if ("Agendamentos".equals(nome)) {
 
             caminho = paginaAgendamentos();
+
+        } else if ("Reclamações".equals(nome)) {
+
+            caminho = paginaReclamacoes();
+
+        } else if ("Levantamentos".equals(nome) && Perfis.CLIENTE.equals(perfilAtual)) {
+
+            caminho = "/views/reclamacao/levantamentos.fxml";
 
         } else {
 

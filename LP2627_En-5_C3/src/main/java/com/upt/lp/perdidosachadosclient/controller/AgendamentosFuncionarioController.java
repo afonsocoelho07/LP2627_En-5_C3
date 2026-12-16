@@ -42,22 +42,38 @@ import javafx.scene.control.TextField;
  */
 public class AgendamentosFuncionarioController {
 
+    /** campo da data inicial da pesquisa */
     @FXML private DatePicker dataInicio;
+    /** campo da hora inicial da pesquisa */
     @FXML private TextField horaInicio;
+    /** campo da data final da pesquisa */
     @FXML private DatePicker dataFim;
+    /** campo da hora final da pesquisa */
     @FXML private TextField horaFim;
+    /** tabela que apresenta os agendamentos */
     @FXML private TableView<AgendamentoDTO> tabelaAgendamentos;
+    /** coluna do identificador */
     @FXML private TableColumn<AgendamentoDTO, Long> colunaId;
+    /** coluna da data e hora do agendamento */
     @FXML private TableColumn<AgendamentoDTO, String> colunaDataHora;
+    /** coluna do objeto do agendamento */
     @FXML private TableColumn<AgendamentoDTO, String> colunaObjeto;
+    /** coluna do cliente do agendamento */
     @FXML private TableColumn<AgendamentoDTO, String> colunaCliente;
+    /** texto que apresenta as mensagens da operacao */
     @FXML private Label mensagem;
+    /** botao que pesquisa os agendamentos */
     @FXML private Button botaoPesquisar;
+    /** botao que consulta os agendamentos futuros */
     @FXML private Button botaoFuturos;
+    /** botao que verifica os agendamentos expirados */
     @FXML private Button botaoExpirados;
+    /** botao que atualiza os dados da pagina */
     @FXML private Button botaoAtualizar;
+    /** botao que conclui o levantamento */
     @FXML private Button botaoConcluir;
 
+    /** servico que comunica com a api */
     private final ApiService apiService = new ApiService();
 
     /** servico dos objetos usado para ler o local de trabalho atual */
@@ -76,10 +92,14 @@ public class AgendamentosFuncionarioController {
      * @param agendamentos agendamentos do local ou lista vazia sem local
      */
     private record Dados(LocalTrabalhoDTO local, List<AgendamentoDTO> agendamentos) { }
+    /** formato utilizado para apresentar a data e hora */
     private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    /** formato utilizado para apresentar a hora */
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
 
+    /** caminho do ultimo pedido de consulta */
     private String ultimoEndpoint;
+    /** descricao da ultima consulta */
     private String ultimaDescricao;
 
     /**
@@ -182,6 +202,9 @@ public class AgendamentosFuncionarioController {
      * consulta os agendamentos atraves do endpoint indicado
      * o local de trabalho e lido da api em cada consulta
      * assim uma alteracao feita pelo administrador e logo usada
+     *
+     * @param endpoint caminho do pedido a api
+     * @param descricao descricao da operacao ou do ponto
      */
     private void consultar(String endpoint, String descricao) {
         // nao inicia um segundo pedido enquanto outro decorre
@@ -197,6 +220,9 @@ public class AgendamentosFuncionarioController {
         Task<Dados> task = new Task<>() {
             /**
              * executa a operacao de comunicacao com a api
+             *
+             * @return dados consultados na api
+             * @throws Exception quando o pedido falha
              */
             @Override
             protected Dados call() throws Exception {
@@ -220,7 +246,7 @@ public class AgendamentosFuncionarioController {
                         .filter(o -> o.id() != null)
                         .collect(Collectors.toMap(ObjetoDTO::id, Function.identity(), (a, b) -> a));
 
-                // agendamentodto nao contem localrecolhaid consulta-se o objeto relacionado
+                // agendamentodto nao contem localrecolhaid consulta se o objeto relacionado
                 List<AgendamentoDTO> doLocal = agendamentos.stream()
                         .filter(a -> {
                             ObjetoDTO objeto = porId.get(a.objetoId());
@@ -278,6 +304,9 @@ public class AgendamentosFuncionarioController {
         Task<Integer> task = new Task<>() {
             /**
              * executa a operacao de comunicacao com a api
+             *
+             * @return numero de agendamentos expirados
+             * @throws Exception quando o pedido falha
              */
             @Override
             protected Integer call() throws Exception {
@@ -335,6 +364,12 @@ public class AgendamentosFuncionarioController {
         Long funcionarioId = Sessao.getUtilizadorId();
         definirOcupado(true);
         Task<Void> task = new Task<>() {
+            /**
+             * conclui o levantamento do objeto selecionado
+             *
+             * @return nulo quando a conclusao termina
+             * @throws Exception quando o pedido falha
+             */
             @Override protected Void call() throws Exception {
                 apiService.put("/api/agendamentos/" + selecionado.id()
                         + "/concluir?funcionarioId=" + funcionarioId, null);
@@ -358,6 +393,9 @@ public class AgendamentosFuncionarioController {
 
     /**
      * obtem um valor textual seguro para apresentacao ou validacao
+     *
+     * @param campo campo de texto consultado
+     * @return texto do campo sem espacos no inicio ou no fim
      */
     private String valor(TextField campo) {
         return campo.getText() == null ? "" : campo.getText().trim();
@@ -365,11 +403,17 @@ public class AgendamentosFuncionarioController {
 
     /**
      * obtem um valor textual seguro para apresentacao ou validacao
+     *
+     * @param valor valor recebido
+     * @return texto recebido ou texto vazio
      */
     private String texto(String valor) { return valor == null ? "—" : valor; }
 
     /**
      * apresenta uma mensagem de erro ao utilizador
+     *
+     * @param titulo titulo da mensagem ou janela
+     * @param erro erro recebido durante a operacao
      */
     private void mostrarErro(String titulo, Throwable erro) {
         mensagem.setText(erro == null ? titulo : Alertas.mensagem(erro));
@@ -381,6 +425,9 @@ public class AgendamentosFuncionarioController {
 
     /**
      * codifica um valor para utilizacao num parametro de endereco
+     *
+     * @param valor valor recebido
+     * @return valor preparado para o endereco do pedido
      */
     private String codificarParametro(String valor) {
         return URLEncoder.encode(valor, StandardCharsets.UTF_8);

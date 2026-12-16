@@ -81,7 +81,7 @@ public class ObjetosDisponiveisController {
      * se o diogo usar outro nome basta alterar este caminho
      */
     private static final String PAGINA_RECLAMACAO =
-            "/views/reclamacoes/nova-reclamacao.fxml";
+            "/views/reclamacao/nova_reclamacao.fxml";
 
     /** id do local e nome do edificio relacao um para muitos */
     private Map<Long, String> nomesLocais = new HashMap<>();

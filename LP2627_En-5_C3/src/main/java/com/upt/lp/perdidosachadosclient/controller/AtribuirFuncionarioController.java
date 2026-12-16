@@ -27,26 +27,42 @@ import javafx.util.StringConverter;
  */
 public class AtribuirFuncionarioController {
 
+    /** tabela que apresenta os funcionarios */
     @FXML private TableView<UtilizadorDTO> tabelaFuncionarios;
+    /** coluna do identificador */
     @FXML private TableColumn<UtilizadorDTO, Long> colunaId;
+    /** coluna do nome */
     @FXML private TableColumn<UtilizadorDTO, String> colunaNome;
+    /** coluna do email */
     @FXML private TableColumn<UtilizadorDTO, String> colunaEmail;
+    /** coluna do contacto */
     @FXML private TableColumn<UtilizadorDTO, Integer> colunaContacto;
+    /** coluna do local de trabalho atual */
     @FXML private TableColumn<UtilizadorDTO, String> colunaLocalAtual;
+    /** seletor do novo local de trabalho */
     @FXML private ComboBox<LocalResumoDTO> novoLocal;
+    /** texto com os dados do funcionario selecionado */
     @FXML private Label informacao;
+    /** texto que apresenta as mensagens da operacao */
     @FXML private Label mensagem;
+    /** botao que guarda o local de trabalho */
     @FXML private Button botaoGuardar;
+    /** botao que remove o local de trabalho */
     @FXML private Button botaoRemover;
 
+    /** servico que comunica com a api */
     private final ApiService apiService = new ApiService();
 
     /** indica se existe um pedido a api em curso */
     private boolean ocupado;
+    /** funcionario selecionado para a atribuicao do local */
     private UtilizadorDTO funcionarioSelecionado;
 
     /**
      * dados lidos da api numa unica task
+     *
+     * @param funcionarios lista dos funcionarios consultados
+     * @param locais lista dos locais consultados
      */
     private record Dados(List<UtilizadorDTO> funcionarios, List<LocalResumoDTO> locais) { }
 
@@ -62,7 +78,19 @@ public class AtribuirFuncionarioController {
         colunaLocalAtual.setCellValueFactory(c -> new SimpleObjectProperty<>(
                 c.getValue().nomeLocalTrabalho() == null ? "—" : c.getValue().nomeLocalTrabalho()));
         novoLocal.setConverter(new StringConverter<>() {
+            /**
+             * apresenta a descricao do local selecionado
+             *
+             * @param local local que sera apresentado
+             * @return descricao do local ou indicacao para selecionar
+             */
             @Override public String toString(LocalResumoDTO local) { return local == null ? "Selecionar edifício" : local.toString(); }
+            /**
+             * nao converte texto livre em registos do seletor
+             *
+             * @param value texto recebido
+             * @return nulo porque a conversao nao e utilizada
+             */
             @Override public LocalResumoDTO fromString(String value) { return null; }
         });
         tabelaFuncionarios.getSelectionModel().selectedItemProperty().addListener(
@@ -77,6 +105,12 @@ public class AtribuirFuncionarioController {
         mensagem.setText("A consultar funcionários e edifícios...");
         definirOcupado(true);
         Task<Dados> task = new Task<>() {
+            /**
+             * consulta os funcionarios e os locais
+             *
+             * @return dados dos funcionarios e locais
+             * @throws Exception quando o pedido falha
+             */
             @Override protected Dados call() throws Exception {
                 String jsonFuncionarios = apiService.get("/api/utilizadores/tipo/" + Perfis.FUNCIONARIO);
                 String jsonLocais = apiService.get("/api/locais");
@@ -108,6 +142,8 @@ public class AtribuirFuncionarioController {
 
     /**
      * apresenta os dados do funcionario selecionado
+     *
+     * @param funcionario funcionario selecionado
      */
     private void selecionarFuncionario(UtilizadorDTO funcionario) {
         funcionarioSelecionado = funcionario;
@@ -169,6 +205,9 @@ public class AtribuirFuncionarioController {
 
     /**
      * envia a alteracao de atribuicao de edificio para a api
+     *
+     * @param caminho caminho utilizado para abrir a janela ou enviar o pedido
+     * @param sucesso mensagem apresentada apos o sucesso
      */
     private void enviarPATCH(String caminho, String sucesso) {
         // nao inicia um segundo pedido enquanto outro decorre
@@ -176,6 +215,12 @@ public class AtribuirFuncionarioController {
         mensagem.setText("A atualizar local de trabalho...");
         definirOcupado(true);
         Task<Void> task = new Task<>() {
+            /**
+             * envia o pedido de alteracao do local de trabalho
+             *
+             * @return nulo quando a alteracao termina
+             * @throws Exception quando o pedido falha
+             */
             @Override protected Void call() throws Exception {
                 apiService.patch(caminho, null);
                 return null;
@@ -208,6 +253,9 @@ public class AtribuirFuncionarioController {
 
     /**
      * apresenta uma mensagem de erro ao utilizador
+     *
+     * @param titulo titulo da mensagem ou janela
+     * @param erro erro recebido durante a operacao
      */
     private void mostrarErro(String titulo, Throwable erro) {
         mensagem.setText(erro == null ? titulo : Alertas.mensagem(erro));

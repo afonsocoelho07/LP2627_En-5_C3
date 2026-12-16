@@ -30,24 +30,39 @@ import javafx.stage.Window;
  */
 public class UtilizadoresController {
 
+    /** tabela que apresenta os utilizadores */
     @FXML private TableView<UtilizadorDTO> tabelaUtilizadores;
+    /** coluna do identificador */
     @FXML private TableColumn<UtilizadorDTO, Long> colunaId;
+    /** coluna do nome */
     @FXML private TableColumn<UtilizadorDTO, String> colunaNome;
+    /** coluna do email */
     @FXML private TableColumn<UtilizadorDTO, String> colunaEmail;
+    /** coluna do tipo de utilizador */
     @FXML private TableColumn<UtilizadorDTO, String> colunaTipo;
+    /** coluna do contacto */
     @FXML private TableColumn<UtilizadorDTO, Integer> colunaContacto;
+    /** coluna do local */
     @FXML private TableColumn<UtilizadorDTO, String> colunaLocal;
+    /** filtro de pesquisa por tipo de utilizador */
     @FXML private ComboBox<String> filtroPerfil;
+    /** texto que apresenta as mensagens da operacao */
     @FXML private Label mensagem;
+    /** botao que atualiza os dados da pagina */
     @FXML private Button botaoAtualizar;
+    /** botao que abre a criacao de um utilizador */
     @FXML private Button botaoCriarUtilizador;
+    /** botao que abre a atribuicao do local de trabalho */
     @FXML private Button botaoAtribuirLocal;
+    /** botao que elimina o registo selecionado ou a conta */
     @FXML private Button botaoEliminar;
 
+    /** servico que comunica com a api */
     private final ApiService apiService = new ApiService();
 
     /** indica se existe um pedido a api em curso */
     private boolean ocupado;
+    /** lista dos utilizadores consultados */
     private List<UtilizadorDTO> utilizadores = new ArrayList<>();
 
     /**
@@ -125,6 +140,8 @@ public class UtilizadoresController {
 
     /**
      * pede a api para eliminar o utilizador escolhido
+     *
+     * @param selecionado utilizador selecionado
      */
     private void executarEliminacao(UtilizadorDTO selecionado) {
         // nao inicia um segundo pedido enquanto outro decorre
@@ -134,6 +151,9 @@ public class UtilizadoresController {
         Task<Void> task = new Task<>() {
             /**
              * executa a operacao de comunicacao com a api
+             *
+             * @return nulo quando o pedido termina
+             * @throws Exception quando o pedido falha
              */
             @Override
             protected Void call() throws Exception {
@@ -167,6 +187,9 @@ public class UtilizadoresController {
         Task<List<UtilizadorDTO>> task = new Task<>() {
             /**
              * executa a operacao de comunicacao com a api
+             *
+             * @return lista dos utilizadores consultados
+             * @throws Exception quando o pedido falha
              */
             @Override
             protected List<UtilizadorDTO> call() throws Exception {
@@ -220,6 +243,9 @@ public class UtilizadoresController {
 
     /**
      * abre a janela indicada
+     *
+     * @param caminho caminho utilizado para abrir a janela ou enviar o pedido
+     * @param titulo titulo da mensagem ou janela
      */
     private void abrirJanela(String caminho, String titulo) {
         try {
@@ -232,6 +258,9 @@ public class UtilizadoresController {
 
     /**
      * apresenta uma mensagem de erro ao utilizador
+     *
+     * @param cabecalho cabecalho da mensagem de erro
+     * @param erro erro recebido durante a operacao
      */
     private void mostrarErro(String cabecalho, Throwable erro) {
         mensagem.setText(cabecalho + ".");

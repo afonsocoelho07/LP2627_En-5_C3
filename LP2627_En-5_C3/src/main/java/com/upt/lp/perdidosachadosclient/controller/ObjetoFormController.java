@@ -25,7 +25,7 @@ import javafx.scene.control.TextField;
 public class ObjetoFormController {
 
     /** modos de funcionamento do formulario */
-    private enum Modo { REGISTAR_ENCONTRADO, REGISTAR_PERDIDO, EDITAR }
+    private enum Modo { /** modo de registo de um objeto encontrado */ REGISTAR_ENCONTRADO, /** modo de registo de um objeto perdido */ REGISTAR_PERDIDO, /** modo de edicao de um objeto */ EDITAR }
 
     /** titulo da pagina */
     @FXML private Label titulo;
