@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.ArmazemFormController"
+      spacing="15" styleClass="conteudo">
+
+    <VBox spacing="4">
+        <Label fx:id="titulo" text="Criar armazém" styleClass="titulo"/>
+        <Label fx:id="subtitulo" text="Associe o armazém a um edifício existente." styleClass="subtitulo"/>
+    </VBox>
+
+    <VBox styleClass="cartao" spacing="12" maxWidth="760">
+
+        <Label fx:id="tituloCartao" text="Dados do armazém" styleClass="titulo-seccao"/>
+
+        <VBox spacing="6">
+            <Label text="Nome do armazém" styleClass="etiqueta"/>
+            <TextField fx:id="campoNome" promptText="Introduzir nome"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Edifício" styleClass="etiqueta"/>
+            <ComboBox fx:id="comboEdificio" maxWidth="Infinity"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="botaoGuardar" text="Criar armazém" onAction="#onGuardar"/>
+            <Button fx:id="botaoCancelar" text="Cancelar"
+                    styleClass="botao-secundario" onAction="#onCancelar"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>

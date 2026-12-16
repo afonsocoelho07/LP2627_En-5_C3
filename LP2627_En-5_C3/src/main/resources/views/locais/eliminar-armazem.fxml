@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.EliminarArmazemController"
+      spacing="15" styleClass="conteudo">
+
+    <VBox spacing="4">
+        <Label text="Eliminar armazém" styleClass="titulo"/>
+        <Label text="Confirmação antes de remover o armazém e as respetivas prateleiras." styleClass="subtitulo"/>
+    </VBox>
+
+    <HBox alignment="TOP_CENTER">
+        <VBox styleClass="cartao" spacing="14" prefWidth="580" maxWidth="620">
+
+            <Label text="Confirmar eliminação" styleClass="titulo-seccao"/>
+
+            <VBox spacing="6">
+                <Label text="Armazém selecionado" styleClass="etiqueta"/>
+                <TextField fx:id="campoArmazem" editable="false" focusTraversable="false"
+                           styleClass="campo-leitura"/>
+            </VBox>
+
+            <Label fx:id="aviso" styleClass="caixa-aviso"
+                   wrapText="true" maxWidth="Infinity"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="botaoVoltar" text="Voltar"
+                        styleClass="botao-secundario" onAction="#onVoltar"/>
+                <Button fx:id="botaoEliminar" text="Eliminar armazém"
+                        styleClass="botao-perigo" onAction="#onEliminar"/>
+            </HBox>
+
+        </VBox>
+    </HBox>
+
+</VBox>

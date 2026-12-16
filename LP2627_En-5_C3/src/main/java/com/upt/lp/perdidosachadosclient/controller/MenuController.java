@@ -80,6 +80,9 @@ public class MenuController {
         mapa.put("Arquivo",
                 "/views/objetos/arquivo.fxml");
 
+        mapa.put("Locais",
+        		"/views/locais/locais.fxml");
+        
         // paginas de david henriques
 
         mapa.put("Utilizadores",
