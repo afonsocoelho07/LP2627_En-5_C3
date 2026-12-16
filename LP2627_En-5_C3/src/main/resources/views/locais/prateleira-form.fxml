@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.PrateleiraFormController"
+      spacing="15" styleClass="conteudo">
+
+    <VBox spacing="4">
+        <Label text="Criar prateleira" styleClass="titulo"/>
+        <Label text="Selecione o armazém ao qual a nova prateleira pertence." styleClass="subtitulo"/>
+    </VBox>
+
+    <VBox styleClass="cartao" spacing="12" maxWidth="760">
+
+        <Label text="Dados da prateleira" styleClass="titulo-seccao"/>
+
+        <VBox spacing="6">
+            <Label text="Armazém" styleClass="etiqueta"/>
+            <ComboBox fx:id="comboArmazem" maxWidth="Infinity"/>
+        </VBox>
+
+        <GridPane hgap="16" vgap="6">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <Label text="Código da prateleira" styleClass="etiqueta"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Label text="Lotação" styleClass="etiqueta"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <TextField fx:id="campoCodigo" promptText="Ex.: EP-A03"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="campoLotacao" promptText="Ex.: 10"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        </GridPane>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="botaoCriar" text="Criar prateleira" onAction="#onCriar"/>
+            <Button fx:id="botaoCancelar" text="Cancelar"
+                    styleClass="botao-secundario" onAction="#onCancelar"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>

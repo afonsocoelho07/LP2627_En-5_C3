@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.LocaisController"
+      spacing="15" styleClass="conteudo">
+
+    <VBox spacing="4">
+        <Label text="Gestão de locais" styleClass="titulo"/>
+        <Label fx:id="subtitulo" text="A carregar estrutura de locais..." styleClass="subtitulo"/>
+    </VBox>
+
+    <VBox styleClass="cartao" spacing="14" VBox.vgrow="ALWAYS">
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="botaoCriarEdificio" text="+ Criar edifício" onAction="#onCriarEdificio"/>
+            <Button fx:id="botaoCriarArmazem" text="+ Criar armazém" onAction="#onCriarArmazem"/>
+            <Button fx:id="botaoCriarPrateleira" text="+ Criar prateleira" onAction="#onCriarPrateleira"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="botaoAtualizar" text="Atualizar" styleClass="botao-secundario" onAction="#onAtualizar"/>
+        </HBox>
+
+        <TreeTableView fx:id="arvoreLocais" VBox.vgrow="ALWAYS" prefHeight="380">
+            <columns>
+                <TreeTableColumn fx:id="colunaNome" text="Nome / código" prefWidth="250"/>
+                <TreeTableColumn fx:id="colunaId" text="ID" prefWidth="60"/>
+                <TreeTableColumn fx:id="colunaTipo" text="Tipo" prefWidth="110"/>
+                <TreeTableColumn fx:id="colunaAssociado" text="Associado a" prefWidth="210"/>
+                <TreeTableColumn fx:id="colunaNumArmazens" text="N.º armazéns" prefWidth="105"/>
+                <TreeTableColumn fx:id="colunaNumPrateleiras" text="N.º prateleiras" prefWidth="110"/>
+                <TreeTableColumn fx:id="colunaLotacao" text="Lotação" prefWidth="80"/>
+            </columns>
+        </TreeTableView>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="botaoEditarArmazem" text="Editar armazém"
+                    styleClass="botao-secundario" onAction="#onEditarArmazem"/>
+            <Button fx:id="botaoEliminarArmazem" text="Eliminar armazém"
+                    styleClass="botao-perigo-contorno" onAction="#onEliminarArmazem"/>
+        </HBox>
+
+        <Label text="Edifícios → armazéns → prateleiras. Expanda cada nível para consultar as respetivas relações."
+               styleClass="caixa-info" wrapText="true" maxWidth="Infinity"/>
+
+    </VBox>
+
+</VBox>
