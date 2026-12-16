@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.ObjetoFormController"
+      spacing="15">
+
+    <Label fx:id="titulo" styleClass="titulo"/>
+    <Label fx:id="subtitulo" styleClass="subtitulo"/>
+
+    <VBox styleClass="cartao" maxWidth="960">
+
+        <Label fx:id="tituloCartao" styleClass="titulo-seccao"/>
+
+        <GridPane hgap="20" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <Label text="Data/hora da perda" styleClass="etiqueta"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Label text="Marca" styleClass="etiqueta"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <TextField fx:id="campoData" promptText="dd/mm/aaaa hh:mm"
+                       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="campoMarca" promptText="Introduzir marca"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Tipo" styleClass="etiqueta"
+                   GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <Label text="Cor" styleClass="etiqueta"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <TextField fx:id="campoTipo" promptText="Introduzir tipo"
+                       GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="campoCor" promptText="Introduzir cor"
+                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label fx:id="etiquetaExtra" styleClass="etiqueta"
+                   GridPane.columnIndex="0" GridPane.rowIndex="4"
+                   GridPane.columnSpan="2"/>
+            <TextField fx:id="campoExtra" editable="false" focusTraversable="false"
+                       styleClass="campo-leitura"
+                       GridPane.columnIndex="0" GridPane.rowIndex="5"
+                       GridPane.columnSpan="2"/>
+        </GridPane>
+
+        <Label fx:id="info" styleClass="caixa-info"
+               wrapText="true" maxWidth="Infinity"/>
+
+        <HBox spacing="10">
+            <Button fx:id="botaoGuardar" onAction="#onGuardar"/>
+            <Button fx:id="botaoCancelar" text="Cancelar"
+                    styleClass="botao-secundario"
+                    onAction="#onCancelar"/>
+        </HBox>
+
+    </VBox>
+
+</VBox>

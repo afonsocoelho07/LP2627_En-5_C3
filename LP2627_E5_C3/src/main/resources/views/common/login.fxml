@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.upt.lp.perdidosachadosclient.controller.LoginController"
+    prefWidth="1200"
+    prefHeight="720">
+
+    <top>
+        <HBox styleClass="login-cabecalho"
+              alignment="CENTER_LEFT" spacing="15">
+
+            <Label text="UPT" styleClass="login-logo"/>
+
+            <Label text="Perdidos e Achados"
+                   styleClass="menu-titulo"/>
+
+        </HBox>
+    </top>
+
+    <center>
+        <HBox>
+
+            <VBox styleClass="login-lateral"
+                  alignment="CENTER_LEFT"
+                  prefWidth="500"
+                  HBox.hgrow="ALWAYS">
+
+                <Label text="UPT | Universidade Portucalense"
+                       styleClass="login-universidade"
+                       wrapText="true"/>
+
+                <Label text="Perdidos e Achados"
+                       styleClass="login-titulo"
+                       wrapText="true"/>
+
+                <Label text="Aceda ao sistema de gestão de objetos perdidos e encontrados."
+                       styleClass="login-descricao"
+                       wrapText="true"/>
+
+            </VBox>
+
+            <VBox alignment="CENTER"
+                  styleClass="login-fundo"
+                  prefWidth="600"
+                  HBox.hgrow="ALWAYS">
+
+                <VBox styleClass="login-cartao"
+                      maxWidth="430"
+                      spacing="12">
+
+                    <Label text="Iniciar sessão"
+                           styleClass="titulo"/>
+
+                    <Label text="Tipo de utilizador"/>
+
+                    <ComboBox fx:id="tipoUtilizador"
+                              promptText="Selecionar..."
+                              maxWidth="Infinity"/>
+
+                    <Label text="Email ou contacto"/>
+
+                    <TextField fx:id="emailContacto"
+                               promptText="Introduzir email ou contacto"/>
+
+                    <Label text="Palavra-passe"/>
+
+                    <PasswordField fx:id="password"
+                                   promptText="Introduzir palavra-passe"/>
+
+                    <Button fx:id="botaoLogin"
+                            text="Iniciar sessão"
+                            maxWidth="Infinity"
+                            onAction="#onLogin"/>
+
+                    <Button fx:id="botaoCriarConta"
+                            text="Criar conta"
+                            styleClass="botao-secundario"
+                            maxWidth="Infinity"
+                            onAction="#onCriarConta"/>
+
+                    <Label fx:id="mensagem"
+                           styleClass="mensagem-erro"
+                           wrapText="true"/>
+
+                </VBox>
+
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>
