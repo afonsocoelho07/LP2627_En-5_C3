@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.LocaisLockyClienteController"
+      spacing="16"
+      styleClass="conteudo"
+      prefWidth="960"
+      prefHeight="680">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4">
+            <Label text="Locais e Pontos Locky" styleClass="titulo"/>
+            <Label text="Consulte os edifícios disponíveis, horários de funcionamento e a disponibilidade dos Pontos Locky."
+                   styleClass="subtitulo"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnAtualizar"
+                text="Atualizar"
+                styleClass="botao-secundario"
+                onAction="#onAtualizar"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <VBox styleClass="cartao" spacing="10" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Edifícios" styleClass="titulo-seccao"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="labelTotalLocais" text="A carregar..." styleClass="subtitulo"/>
+            </HBox>
+
+            <TableView fx:id="tabelaLocais" prefHeight="260" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colLocalNome" text="Edifício" prefWidth="150"/>
+                    <TableColumn fx:id="colLocalDescricao" text="Descrição" prefWidth="185"/>
+                    <TableColumn fx:id="colLocalHorario" text="Horário" prefWidth="115"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox styleClass="cartao" spacing="10" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Pontos Locky" styleClass="titulo-seccao"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="labelTotalPontos" text="A carregar..." styleClass="subtitulo"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Local:" styleClass="etiqueta"/>
+                <ComboBox fx:id="comboFiltroLocal"
+                          maxWidth="Infinity"
+                          HBox.hgrow="ALWAYS"
+                          promptText="Todos os locais"/>
+                <Button fx:id="btnLimparFiltro"
+                        text="Todos"
+                        styleClass="botao-secundario"
+                        onAction="#onLimparFiltro"/>
+            </HBox>
+
+            <TableView fx:id="tabelaPontos" prefHeight="220" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colPontoNome" text="Ponto Locky" prefWidth="150"/>
+                    <TableColumn fx:id="colPontoEdificio" text="Edifício" prefWidth="135"/>
+                    <TableColumn fx:id="colPontoTotal" text="Total" prefWidth="70"/>
+                    <TableColumn fx:id="colPontoLivres" text="Livres" prefWidth="85"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </HBox>
+
+    <VBox styleClass="cartao" spacing="8">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Detalhe do item selecionado" styleClass="titulo-seccao"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="labelTipoDetalhe"
+                   text="Sem seleção"
+                   styleClass="estado,estado-neutro"/>
+        </HBox>
+
+        <Label fx:id="labelDetalheConteudo"
+               text="Selecione um edifício ou um Ponto Locky nas tabelas acima para consultar os detalhes."
+               wrapText="true"
+               styleClass="subtitulo"/>
+
+        <Label fx:id="labelDetalheInfo"
+               wrapText="true"
+               styleClass="caixa-info"
+               visible="false"
+               managed="false"/>
+    </VBox>
+
+    <Label fx:id="mensagemEstado" wrapText="true" styleClass="subtitulo"/>
+
+</VBox>

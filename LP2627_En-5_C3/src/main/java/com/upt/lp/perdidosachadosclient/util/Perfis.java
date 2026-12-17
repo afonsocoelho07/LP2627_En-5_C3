@@ -35,20 +35,19 @@ public final class Perfis {
             return null;
         }
 
-        if (ADMIN.equalsIgnoreCase(tipo)||"Administrador".equalsIgnoreCase(tipo.trim())) {        
+        String valor = tipo.trim();
+
+        if (ADMIN.equalsIgnoreCase(valor)
+                || "Administrador".equalsIgnoreCase(valor)) {
             return ADMIN;
         }
 
-        if (FUNCIONARIO.equalsIgnoreCase(tipo)) {
+        if (FUNCIONARIO.equalsIgnoreCase(valor)
+                || "Funcionário".equalsIgnoreCase(valor)) {
             return FUNCIONARIO;
-            
-            
-            
-            
-            
         }
 
-        if (CLIENTE.equalsIgnoreCase(tipo)) {
+        if (CLIENTE.equalsIgnoreCase(valor)) {
             return CLIENTE;
         }
 
@@ -91,15 +90,17 @@ public final class Perfis {
      */
     public static String nomeApresentado(String tipo) {
 
-        if (ADMIN.equals(tipo)) {
+        String normalizado = normalizar(tipo);
+
+        if (ADMIN.equals(normalizado)) {
             return "Administrador";
         }
 
-        if (FUNCIONARIO.equals(tipo)) {
+        if (FUNCIONARIO.equals(normalizado)) {
             return "Funcionário";
         }
 
-        if (CLIENTE.equals(tipo)) {
+        if (CLIENTE.equals(normalizado)) {
             return "Cliente";
         }
 

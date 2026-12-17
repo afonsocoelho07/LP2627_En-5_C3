@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.PrepararCacifosController"
+      spacing="16"
+      styleClass="conteudo"
+      prefWidth="960"
+      prefHeight="640">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4">
+            <Label text="Preparar cacifos" styleClass="titulo"/>
+            <Label text="Consulte os cacifos por preparar e confirme o depósito dos objetos nos respetivos cacifos Locky."
+                   styleClass="subtitulo"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnAtualizar"
+                text="Atualizar"
+                styleClass="botao-secundario"
+                onAction="#onAtualizar"/>
+    </HBox>
+
+    <VBox styleClass="cartao" spacing="12" VBox.vgrow="ALWAYS">
+
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Cacifos por preparar" styleClass="titulo-seccao"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="labelResumo" text="A carregar..." styleClass="subtitulo"/>
+        </HBox>
+
+        <Label fx:id="labelContextoLocal"
+               text="Funcionário autenticado: — | Local de trabalho: —"
+               wrapText="true"
+               styleClass="caixa-info"/>
+
+        <TableView fx:id="tabelaCacifos" prefHeight="340" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                <TableColumn fx:id="colPonto" text="Ponto Locky" prefWidth="175"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                <TableColumn fx:id="colPorta" text="Porta" prefWidth="85"/>
+                <TableColumn fx:id="colReclamacao" text="Reclamação" prefWidth="100"/>
+                <TableColumn fx:id="colObjeto" text="Objeto" prefWidth="90"/>
+                <TableColumn fx:id="colPrazo" text="Prazo levantamento" prefWidth="155"/>
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label fx:id="labelSelecionado"
+                   text="Selecione um cacifo na tabela para registar o depósito."
+                   wrapText="true"
+                   HBox.hgrow="ALWAYS"
+                   styleClass="subtitulo"/>
+            <Button fx:id="btnRegistarDeposito"
+                    text="Registar depósito"
+                    onAction="#onRegistarDeposito"/>
+        </HBox>
+
+        <Label fx:id="mensagemEstado" wrapText="true" styleClass="subtitulo"/>
+
+    </VBox>
+
+</VBox>

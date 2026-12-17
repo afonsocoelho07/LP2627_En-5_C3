@@ -16,7 +16,6 @@
     <VBox styleClass="cartao" spacing="14" VBox.vgrow="ALWAYS">
 
         <HBox spacing="10" alignment="CENTER_LEFT">
-            <Button fx:id="botaoCriarEdificio" text="+ Criar edifício" onAction="#onCriarEdificio"/>
             <Button fx:id="botaoCriarArmazem" text="+ Criar armazém" onAction="#onCriarArmazem"/>
             <Button fx:id="botaoCriarPrateleira" text="+ Criar prateleira" onAction="#onCriarPrateleira"/>
             <Region HBox.hgrow="ALWAYS"/>

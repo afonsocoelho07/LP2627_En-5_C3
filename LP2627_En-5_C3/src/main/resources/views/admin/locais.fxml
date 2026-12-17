@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.LocaisAdminController"
+      spacing="16"
+      styleClass="conteudo"
+      prefWidth="950"
+      prefHeight="640">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4">
+            <Label text="Locais" styleClass="titulo"/>
+            <Label text="Estrutura hierárquica de edifícios, horários, funcionários, armazéns e prateleiras."
+                   styleClass="subtitulo"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnExpandir"
+                text="Expandir tudo"
+                styleClass="botao-secundario"
+                onAction="#onExpandirTudo"/>
+        <Button fx:id="btnRecolher"
+                text="Recolher tudo"
+                styleClass="botao-secundario"
+                onAction="#onRecolherTudo"/>
+        <Button fx:id="btnAtualizar"
+                text="Atualizar"
+                styleClass="botao-secundario"
+                onAction="#onAtualizar"/>
+    </HBox>
+
+    <HBox spacing="18" VBox.vgrow="ALWAYS">
+
+        <VBox spacing="14" HBox.hgrow="ALWAYS">
+
+            <VBox styleClass="cartao" spacing="10" VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Árvore de locais" styleClass="titulo-seccao"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="labelResumo" text="A carregar..." styleClass="subtitulo"/>
+                </HBox>
+
+                <TreeView fx:id="arvoreLocais"
+                          showRoot="false"
+                          VBox.vgrow="ALWAYS"
+                          prefHeight="300"/>
+
+                <Label fx:id="mensagemEstado" wrapText="true" styleClass="subtitulo"/>
+            </VBox>
+
+            <VBox styleClass="cartao" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Detalhes do item selecionado" styleClass="titulo-seccao"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="labelTipoSelecionado"
+                           text="Sem seleção"
+                           styleClass="estado,estado-neutro"/>
+                </HBox>
+
+                <Label fx:id="labelDetalhesItem"
+                       text="Selecione um local, funcionário, armazém ou prateleira na árvore para consultar os respetivos detalhes."
+                       wrapText="true"
+                       styleClass="subtitulo"/>
+            </VBox>
+
+        </VBox>
+
+        <VBox styleClass="cartao" spacing="12" prefWidth="340" minWidth="320">
+            <Label text="Criar novo local" styleClass="titulo-seccao"/>
+            <Label text="Regista um novo edifício na API (POST /api/locais)."
+                   wrapText="true"
+                   styleClass="subtitulo"/>
+
+            <VBox spacing="5">
+                <Label text="Nome do edifício *" styleClass="etiqueta"/>
+                <TextField fx:id="campoNomeEdificio" promptText="Ex.: Edifício Principal"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Descrição" styleClass="etiqueta"/>
+                <TextArea fx:id="campoDescricaoLocal"
+                          promptText="Descrição opcional do edifício"
+                          prefRowCount="3"
+                          wrapText="true"/>
+            </VBox>
+
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <Label text="Hora de início" styleClass="etiqueta"
+                       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label text="Hora de fim" styleClass="etiqueta"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <TextField fx:id="campoHoraInicio"
+                           promptText="09:00"
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="campoHoraFim"
+                           promptText="18:00"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+
+            <Label text="Horário opcional no formato HH:mm (ex.: 09:00 e 18:00)."
+                   wrapText="true"
+                   styleClass="caixa-info"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="btnLimpar"
+                        text="Limpar"
+                        styleClass="botao-secundario"
+                        onAction="#onLimpar"/>
+                <Button fx:id="btnCriarLocal"
+                        text="Criar local"
+                        onAction="#onCriarLocal"/>
+            </HBox>
+        </VBox>
+
+    </HBox>
+
+</VBox>
