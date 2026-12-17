@@ -35,12 +35,17 @@ public final class Perfis {
             return null;
         }
 
-        if (ADMIN.equalsIgnoreCase(tipo)) {
+        if (ADMIN.equalsIgnoreCase(tipo)||"Administrador".equalsIgnoreCase(tipo.trim())) {        
             return ADMIN;
         }
 
         if (FUNCIONARIO.equalsIgnoreCase(tipo)) {
             return FUNCIONARIO;
+            
+            
+            
+            
+            
         }
 
         if (CLIENTE.equalsIgnoreCase(tipo)) {
