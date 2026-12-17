@@ -80,9 +80,6 @@ public class MenuController {
         mapa.put("Arquivo",
                 "/views/objetos/arquivo.fxml");
 
-        mapa.put("Locais",
-        		"/views/locais/locais.fxml");
-        
         // paginas de david henriques
 
         mapa.put("Utilizadores",
@@ -90,6 +87,25 @@ public class MenuController {
 
         mapa.put("A minha conta",
                 "/views/cliente/minha-conta.fxml");
+
+        // paginas de locais, pontos locky e cacifos (filipe neves)
+
+        mapa.put("Locais",
+                "/views/admin/locais.fxml");
+
+        mapa.put("Pontos Locky e cacifos",
+                "/views/admin/pontos-locky.fxml");
+
+        mapa.put("Preparar cacifos",
+                "/views/funcionario/preparar-cacifos.fxml");
+
+        mapa.put("Locais e Pontos Locky",
+                "/views/cliente/locais-locky.fxml");
+
+        // paginas de armazens e prateleiras (tiago saraiva)
+
+        mapa.put("Armazéns e prateleiras",
+                "/views/locais/locais.fxml");
 
         return mapa;
     }
@@ -106,6 +122,7 @@ public class MenuController {
         mapa.put("Início", "⌂");
         mapa.put("Utilizadores", "♙");
         mapa.put("Locais", "▤");
+        mapa.put("Armazéns e prateleiras", "▣");
         mapa.put("Pontos Locky e cacifos", "▥");
         mapa.put("Arquivo", "▣");
         mapa.put("Objetos", "◇");
@@ -116,6 +133,7 @@ public class MenuController {
         mapa.put("Objetos disponíveis", "◇");
         mapa.put("Os meus objetos", "◇");
         mapa.put("Levantamentos", "▥");
+        mapa.put("Locais e Pontos Locky", "▤");
         mapa.put("A minha conta", "♙");
 
         return mapa;
@@ -177,6 +195,7 @@ public class MenuController {
 
             adicionarBotao("Utilizadores");
             adicionarBotao("Locais");
+            adicionarBotao("Armazéns e prateleiras");
             adicionarBotao("Pontos Locky e cacifos");
             adicionarBotao("Arquivo");
 
@@ -198,6 +217,7 @@ public class MenuController {
             adicionarBotao("Os meus objetos");
             adicionarBotao("Reclamações");
             adicionarBotao("Levantamentos");
+            adicionarBotao("Locais e Pontos Locky");
             adicionarBotao("Agendamentos");
             adicionarBotao("A minha conta");
 

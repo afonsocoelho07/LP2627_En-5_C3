@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.upt.lp.perdidosachadosclient.controller.PontosLockyAdminController"
+      spacing="16"
+      styleClass="conteudo"
+      prefWidth="980"
+      prefHeight="760">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4">
+            <Label text="Pontos Locky e cacifos" styleClass="titulo"/>
+            <Label text="Gerir pontos Locky, consultar e adicionar cacifos e executar desbloqueios administrativos."
+                   styleClass="subtitulo"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnAtualizar"
+                text="Atualizar"
+                styleClass="botao-secundario"
+                onAction="#onAtualizar"/>
+    </HBox>
+
+    <HBox spacing="16">
+
+        <VBox styleClass="cartao" spacing="10" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Pontos Locky" styleClass="titulo-seccao"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnConsultarCacifos"
+                        text="Consultar cacifos"
+                        styleClass="botao-secundario"
+                        onAction="#onConsultarCacifos"/>
+            </HBox>
+
+            <TableView fx:id="tabelaPontos" prefHeight="210" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colPontoId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colPontoNome" text="Nome" prefWidth="185"/>
+                    <TableColumn fx:id="colPontoLocal" text="Local" prefWidth="215"/>
+                    <TableColumn fx:id="colPontoTotal" text="Cacifos" prefWidth="90"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox styleClass="cartao" spacing="10" prefWidth="330" minWidth="310">
+            <Label text="Criar ponto Locky" styleClass="titulo-seccao"/>
+
+            <VBox spacing="4">
+                <Label text="Nome do ponto *" styleClass="etiqueta"/>
+                <TextField fx:id="campoNomePonto" promptText="Ex.: Locky Entrada Norte"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Local (edifício) *" styleClass="etiqueta"/>
+                <ComboBox fx:id="comboLocal" maxWidth="Infinity" promptText="Selecionar local"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Quantidade de cacifos (1–100) *" styleClass="etiqueta"/>
+                <TextField fx:id="campoQuantidade" promptText="Ex.: 10"/>
+            </VBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="8">
+                <Button fx:id="btnCriarPonto"
+                        text="Criar ponto"
+                        onAction="#onCriarPonto"/>
+            </HBox>
+        </VBox>
+
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <VBox styleClass="cartao" spacing="10" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="2">
+                    <Label text="Cacifos do ponto" styleClass="titulo-seccao"/>
+                    <Label fx:id="labelPontoSelecionado"
+                           text="Selecione um ponto Locky para listar os respetivos cacifos."
+                           styleClass="subtitulo"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="campoCodigoCacifo"
+                           promptText="Código (ex.: A-01)"
+                           prefWidth="150"/>
+                <Button fx:id="btnAdicionarCacifo"
+                        text="Adicionar cacifo"
+                        onAction="#onAdicionarCacifo"/>
+            </HBox>
+
+            <TableView fx:id="tabelaCacifos" prefHeight="250" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCacifoId" text="ID" prefWidth="52"/>
+                    <TableColumn fx:id="colCacifoCodigo" text="Código" prefWidth="82"/>
+                    <TableColumn fx:id="colCacifoEstado" text="Estado" prefWidth="115"/>
+                    <TableColumn fx:id="colCacifoPorta" text="Porta" prefWidth="78"/>
+                    <TableColumn fx:id="colCacifoReclamacao" text="Reclamação" prefWidth="86"/>
+                    <TableColumn fx:id="colCacifoObjeto" text="Objeto" prefWidth="72"/>
+                    <TableColumn fx:id="colCacifoPrazo" text="Prazo levantamento" prefWidth="135"/>
+                    <TableColumn fx:id="colCacifoElegibilidade" text="Desbloqueio" prefWidth="130"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox styleClass="cartao" spacing="10" prefWidth="330" minWidth="310">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="Detalhe do cacifo" styleClass="titulo-seccao"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="detalheBadgeSituacao"
+                       text="Sem seleção"
+                       styleClass="estado,estado-neutro"/>
+            </HBox>
+
+            <GridPane hgap="8" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="125" prefWidth="125"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Cacifo:" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="detalheIdCodigo" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Estado:" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label fx:id="detalheEstado" text="—" styleClass="estado,estado-neutro" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Porta aberta:" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label fx:id="detalhePortaAberta" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Reclamação ID:" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <Label fx:id="detalheReclamacaoId" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Objeto ID:" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <Label fx:id="detalheObjetoId" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label text="Prazo:" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <Label fx:id="detalhePrazoLevantamento" text="—" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            </GridPane>
+
+            <Label fx:id="detalheElegibilidade"
+                   text="Selecione um cacifo na tabela para ver a elegibilidade aparente para desbloqueio."
+                   wrapText="true"
+                   styleClass="caixa-info"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button fx:id="btnDesbloquear"
+                    text="Desbloquear cacifo"
+                    styleClass="botao-perigo-contorno"
+                    maxWidth="Infinity"
+                    onAction="#onDesbloquearCacifo"/>
+        </VBox>
+
+    </HBox>
+
+    <Label fx:id="mensagemEstado" wrapText="true" styleClass="subtitulo"/>
+
+</VBox>

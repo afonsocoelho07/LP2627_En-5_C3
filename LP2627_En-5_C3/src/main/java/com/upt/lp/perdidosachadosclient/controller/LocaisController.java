@@ -1,7 +1,6 @@
 package com.upt.lp.perdidosachadosclient.controller;
 
 import java.io.IOException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -37,11 +36,7 @@ public class LocaisController {
     /** Caminho desta pagina para regresso dos formularios. */
     public static final String PAGINA_LOCAIS = "/views/locais/locais.fxml";
 
-    /** Caminho da pagina Criar edificio (Filipe Neves). */
-    private static final String PAGINA_CRIAR_EDIFICIO = "/views/locais/criar-edificio.fxml";
-
     @FXML private Label subtitulo;
-    @FXML private Button botaoCriarEdificio;
     @FXML private Button botaoCriarArmazem;
     @FXML private Button botaoCriarPrateleira;
     @FXML private Button botaoAtualizar;
@@ -236,25 +231,6 @@ public class LocaisController {
     }
 
     /**
-     * Abre o formulario Criar edificio (funcionalidade integrada com o Filipe Neves).
-     */
-    @FXML
-    private void onCriarEdificio() {
-        URL recurso = getClass().getResource(PAGINA_CRIAR_EDIFICIO);
-        if (recurso == null) {
-            Alertas.info("Integração pendente",
-                    "O formulário de criação de edifício (/views/locais/criar-edificio.fxml) "
-                            + "é implementado pelo Filipe Neves e ficará disponível após a integração das branches.");
-            return;
-        }
-        try {
-            Navegacao.carregarConteudo(PAGINA_CRIAR_EDIFICIO);
-        } catch (IOException e) {
-            Alertas.erro("Não foi possível abrir o formulário de edifício", e);
-        }
-    }
-
-    /**
      * Abre o formulario para criar um novo armazem.
      */
     @FXML
@@ -331,7 +307,6 @@ public class LocaisController {
     }
 
     private void definirAcoesAtivas(boolean ativas) {
-        botaoCriarEdificio.setDisable(!ativas);
         botaoCriarArmazem.setDisable(!ativas);
         botaoCriarPrateleira.setDisable(!ativas);
         botaoAtualizar.setDisable(!ativas);
